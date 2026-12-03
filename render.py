@@ -109,7 +109,7 @@ RECHECK = {
     "clipper_headline": "Clipper slingshots past Earth",
     "clipper_chip": "CONFIRMED",
     "clipper_verb": "made closest approach",
-    "us_closes": "US Thu: Dow -0.3% \u00b7 S&P flat \u00b7 Nasdaq +0.2%",
+    "us_closes": "US Thu: Dow -0.2% \u00b7 S&P +0.1% \u00b7 Nasdaq +0.3%",
     "tottenham": "PL: Tottenham 1-1 Fulham; Bergvall cancels Muniz opener",
     "juventus": "Coppa: Juventus 2-1 Sassuolo; Kolo Muani penalty wins it",
     "mexico": "INE Thu: opposition holds hall; 359.94m-peso fines pending",
@@ -121,7 +121,7 @@ PANELS = [
     dict(n=1, hero=True, region="Europe", place="KYIV", stat="THIRD DAY",
          headline="Kyiv hit for a third straight day",
          dek="Thu strikes kill 5 in Kyiv, 36 hurt (mayor), mall roof hit 08:50; Wed toll at least 24, 90+ hurt. Kyiv declares Fri mourning; Kharkiv mourns Thu.",
-         stats="Wed Kyiv 10 dead \u00b7 Kharkiv 6 \u00b7 Zaporizhzhia 5\n77 drones Wed night, 57 downed",
+         stats="Wed Kyiv 10 dead \u00b7 Kharkiv 6 \u00b7 Zaporizhzhia 5\n88 drones Wed night, 76 downed",
          sources="Sources: Reuters \u00b7 AP \u00b7 AFP", chip="CONFIRMED", art="ukraine"),
     dict(n=2, hero=True, region="E. Asia", place="BEIJING", stat="44 YEARS",
          headline="Kim ends first state visit in 44 years",
@@ -150,7 +150,7 @@ PANELS = [
          sources="Sources: Reuters \u00b7 UKMTO", chip="REPORTED", art="hormuz"),
     dict(n=7, hero=False, region="Global", place="EARTH FLYBY", stat="20:14 UTC",
          headline=RECHECK["clipper_headline"],
-         dek="Closest approach 20:14 UTC Thu, ~3,140 km W of Africa; all 9 instruments active.",
+         dek="Closest approach 20:14 UTC Thu, ~3,200 km W of Africa; all 9 instruments active.",
          stats="49 Europa flybys \u00b7 Jupiter Apr 2030",
          sources="Sources: NASA \u00b7 AP", chip=RECHECK["clipper_chip"], art="clipper"),
     dict(n=8, hero=False, region="E. Asia", place="TOKYO", stat="BTC $54,216",
@@ -158,10 +158,10 @@ PANELS = [
          dek="BTC $54,216 Thu; $1.8bn liquidations on quantum warnings; Nikkei +1.61%, Kospi +3.17%.",
          stats="Low $50,855 \u00b7 Nikkei 61,610 \u00b7 Kospi 5,518",
          sources="Sources: Reuters", chip="RESULT", art="markets"),
-    dict(n=9, hero=False, region="N. America", place="WASH. DC", stat="NVIDIA -2%",
+    dict(n=9, hero=False, region="N. America", place="WASH. DC", stat="NVIDIA -0.8%",
          headline="Huang concedes Nvidia chips smuggled to China",
          dek="Senate Banking hearing Thu; record preservation ordered by Dec 10.",
-         stats="Nvidia -2% Thu \u00b7 CEO reinstated 23 Nov",
+         stats="Nvidia -0.8% Thu \u00b7 CEO reinstated 23 Nov",
          sources="Sources: Reuters \u00b7 WSJ", chip="CONFIRMED", art="huang"),
     dict(n=10, hero=False, region="S. Asia", place="KATHMANDU", stat="3,915",
          headline="Nepal declares 3,915 flood missing dead",
@@ -171,7 +171,7 @@ PANELS = [
     dict(n=11, hero=False, region="E. Asia", place="SEOUL", stat="9 YEARS TOTAL",
          headline="Ex-first lady's 5 years upheld",
          dek="Supreme Court Thu upholds 5 years on martial-law anniversary; 9 total.",
-         stats="Fine 24.4m won \u00b7 2 trials pending",
+         stats="24.4m won forfeited \u00b7 2 trials pending",
          sources="Sources: Reuters \u00b7 Korea JoongAng Daily", chip="RESULT", art="seoul"),
     dict(n=12, hero=False, region="Global", place="CLIMATE", stat="SINCE 1950",
          headline="WMO warns El Ni\u00f1o could push heat higher",
@@ -201,7 +201,7 @@ ALSO = [
     (26, "E. Asia", "Hokkaido snow: >70 flights cancelled Thu; no injuries"),
     (27, "Europe", "UNESCO inscribes Estonia mumming, Serbia Pirot carpet Thu"),
     (28, "SE Asia", "Duterte trial: Ressa completes ICC testimony Thu"),
-    (29, "Latin Am.", "El Salvador: 563 defendants as mass trial moves to arguments"),
+    (29, "Latin Am.", "El Salvador: 563 defendants; charges read in mass trial"),
     (30, "Latin Am.", "Bolivia transport strike day 4 Thu; La Paz pre-agreement"),
     (31, "Africa", "Drone hits CARE compound Nyala Thu; Uvira fighting continues"),
     (32, "Africa", "Cape Town: forensic teams deploy Thu; 122 bodies, 30 identified"),
@@ -239,7 +239,7 @@ PINS = [
     (9, 38.90, -77.04, "N. America", 0, 0),
     (10, 27.71, 85.32, "S. Asia", 8, 3),
     (11, 37.57, 126.98, "E. Asia", 1, 8),
-    (13, 18.54, -72.34, "Latin Am.", 0, 0),
+    (13, 18.54, -72.34, "Latin Am.", 7, -2),
 ]
 
 # Coarse continent outlines (lon, lat), authored for this page.
@@ -333,19 +333,19 @@ def art_ukraine(d, b, region):
     # pale dawn band
     d.rectangle([x0, y1 - 26, x1, y1], fill=(250, 225, 190))
     big_num(d, b, "24+", (176, 30, 40), size=62, dx=6, dy=0)
-    # candles row
+    # candles row (kept clear of the sub-toll bars on the right)
     cy = y1 - 22
     for i in range(7):
-        cx = x0 + 14 + i * 30
+        cx = x0 + 12 + i * 22
         d.rectangle([cx - 4, cy - 8, cx + 4, cy + 8], fill=(255, 255, 255), outline=(150, 130, 90))
         d.ellipse([cx - 3, cy - 16, cx + 3, cy - 8], fill=(245, 170, 40))
-    # sub-toll bars right
-    bx = x1 - 78
+    # sub-toll bars right: label above its own bar, clear of the numeral
+    bx = x0 + 152
     for i, (lab, v) in enumerate([("KYIV 10", 10), ("KHARKIV 6", 6), ("ZAPOR. 5", 5)]):
-        by = y0 + 42 + i * 17
-        d.rectangle([bx, by, bx + v * 6, by + 9], fill=REGIONS[region])
+        ly = y0 + 23 + i * 20
         f = font(SANS_B, 9)
-        d.text((bx, by - 11), lab, font=f, fill=INK)
+        d.text((bx, ly), lab, font=f, fill=INK)
+        d.rectangle([bx, ly + 11, bx + v * 7, ly + 18], fill=REGIONS[region])
 
 
 def art_kim(d, b, region):
@@ -370,14 +370,14 @@ def art_india(d, b, region):
     art_bg(d, b, region)
     x0, y0, x1, y1 = b
     big_num(d, b, "850", (224, 123, 36), size=56, dx=6, dy=0)
-    cx, cy = x0 + (x1 - x0) // 2 + 30, y1 - 8
+    cx, cy = x0 + 152, y1 - 6
     for i in range(30):
         ang = math.pi + (i / 29) * math.pi
-        for r, col in ((52, (244, 140, 30)), (38, (90, 150, 70))):
+        for r, col in ((44, (244, 140, 30)), (32, (90, 150, 70))):
             px = cx + r * math.cos(ang)
             py = cy + r * 0.72 * math.sin(ang)
             d.ellipse([px - 3, py - 3, px + 3, py + 3], fill=col)
-    d.text((x0 + 8, y0 + 62), "543 \u2192 850 seats", font=font(SANS_B, 11), fill=INK)
+    d.text((x0 + 8, y0 + 62), "543 now \u00b7 850 ceiling", font=font(SANS_B, 10), fill=INK)
 
 
 def art_gaza(d, b, region):
@@ -413,7 +413,7 @@ def art_hormuz(d, b, region):
     d.rectangle([x0, y1 - 14, x1, y1], fill=(110, 165, 210))
     d.polygon([(x1 - 70, y1 - 14), (x1 - 6, y1 - 14), (x1 - 16, y1 - 24), (x1 - 62, y1 - 24)], fill=(60, 60, 70))
     d.rectangle([x1 - 30, y1 - 28, x1 - 22, y1 - 24], fill=(60, 60, 70))
-    d.polygon([(x0 + 82, y0 + 24), (x0 + 104, y0 + 42), (x0 + 82, y0 + 42)], fill=(226, 212, 177), outline=(150, 130, 90))
+    d.polygon([(x0 + 102, y0 + 34), (x0 + 118, y0 + 47), (x0 + 102, y0 + 47)], fill=(226, 212, 177), outline=(150, 130, 90))
 
 
 def art_clipper(d, b, region):
@@ -450,7 +450,7 @@ def art_huang(d, b, region):
     for i in range(5):
         d.line([cx + 4 + i * 9, cy - 6, cx + 4 + i * 9, cy], fill=(40, 60, 70), width=2)
         d.line([cx + 4 + i * 9, cy + 44, cx + 4 + i * 9, cy + 50], fill=(40, 60, 70), width=2)
-    big_num(d, b, "-2%", REGIONS[region], size=28, dx=72, dy=2)
+    d.text((x0 + 63, y0 + 3), "-0.8%", font=font(SANS_B, 17), fill=REGIONS[region])
     for i in range(3):
         colx = x0 + 116 + i * 16
         d.rectangle([colx, y0 + 24, colx + 8, y1 - 6], fill=(200, 200, 210), outline=(140, 140, 150))
