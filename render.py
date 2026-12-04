@@ -19,6 +19,7 @@ PAPER = (249, 244, 234)
 INK = (26, 26, 46)
 NAVY = (20, 33, 61)
 RED_BAND = (176, 30, 40)
+DEK_BLUE = (27, 58, 110)
 BEIGE = (236, 224, 200)
 LAND = (226, 212, 177)
 SEA = (157, 185, 210)
@@ -506,10 +507,404 @@ def art_haiti(d, b, region):
     d.rectangle([x0 + 41, y1 - 12, x0 + 69, y1 - 1], outline=(255, 255, 255), width=1)
 
 
-ART = {"ukraine": art_ukraine, "kim": art_kim, "india": art_india, "gaza": art_gaza,
-       "riyadh": art_riyadh, "hormuz": art_hormuz, "clipper": art_clipper,
-       "markets": art_markets, "huang": art_huang, "nepal": art_nepal,
-       "seoul": art_seoul, "climate": art_climate, "haiti": art_haiti}
+# ---- v4 art (Ora 10:51: scenes clearer and more detailed; numbers integrated) ----
+def scene_base(d, b, sky, ground, ground_top=0.72):
+    x0, y0, x1, y1 = b
+    h = y1 - y0
+    d.rectangle([x0, y0, x1, y1], fill=sky)
+    gy = y0 + h * ground_top
+    d.rectangle([x0, gy, x1, y1], fill=ground)
+    d.line([x0, gy, x1, gy], fill=darken(ground, 0.78), width=2)
+    return gy
+
+
+def num_plate(d, x, y, s, fill, size=16, fg=(255, 255, 255)):
+    f, _ = fit_font(d, s, SANS_B, size, 120, min_size=9)
+    tw = text_w(d, s, f)
+    box = [x, y, x + tw + 14, y + size + 9]
+    d.rounded_rectangle(box, radius=4, fill=fill, outline=(255, 255, 255), width=2)
+    d.text((x + 7, y + 3), s, font=f, fill=fg)
+    return box
+
+
+def figure(d, cx, base_y, h, color=(38, 42, 64)):
+    r = max(2.5, h * 0.16)
+    d.ellipse([cx - r, base_y - h, cx + r, base_y - h + 2 * r], fill=color)
+    top = base_y - h + 2 * r - 1
+    d.polygon([(cx - h * 0.20, base_y), (cx - h * 0.11, top), (cx + h * 0.11, top),
+               (cx + h * 0.20, base_y)], fill=color)
+    d.line([cx - h * 0.08, base_y - h * 0.28, cx - h * 0.16, base_y], fill=color, width=2)
+    d.line([cx + h * 0.08, base_y - h * 0.28, cx + h * 0.16, base_y], fill=color, width=2)
+
+
+def mini_flag(d, x, y, w, h, kind):
+    d.line([x, y + h + 5, x, y], fill=(70, 60, 50), width=2)
+    fx = x + 1
+    d.rectangle([fx, y, fx + w, y + h], outline=INK, width=1)
+    if kind == "ukraine":
+        d.rectangle([fx, y, fx + w, y + h / 2], fill=(0, 91, 187))
+        d.rectangle([fx, y + h / 2, fx + w, y + h], fill=(255, 213, 0))
+    elif kind == "china":
+        d.rectangle([fx, y, fx + w, y + h], fill=(222, 41, 16))
+        d.ellipse([fx + 2, y + 2, fx + 6, y + 6], fill=(255, 222, 0))
+    elif kind == "nk":
+        d.rectangle([fx, y, fx + w, y + h], fill=(255, 255, 255))
+        d.rectangle([fx, y + 1, fx + w, y + 3], fill=(2, 79, 165))
+        d.rectangle([fx, y + h - 3, fx + w, y + h - 1], fill=(2, 79, 165))
+        d.rectangle([fx, y + 3, fx + w, y + h - 3], fill=(237, 28, 39))
+        d.ellipse([fx + 2, y + h / 2 - 2, fx + 6, y + h / 2 + 2], fill=(255, 255, 255))
+    elif kind == "india":
+        d.rectangle([fx, y, fx + w, y + h / 3], fill=(255, 153, 51))
+        d.rectangle([fx, y + h / 3, fx + w, y + 2 * h / 3], fill=(255, 255, 255))
+        d.rectangle([fx, y + 2 * h / 3, fx + w, y + h], fill=(19, 136, 8))
+        d.ellipse([fx + w / 2 - 2, y + h / 2 - 2, fx + w / 2 + 2, y + h / 2 + 2], outline=(0, 0, 128))
+    elif kind == "haiti":
+        d.rectangle([fx, y, fx + w, y + h / 2], fill=(0, 32, 144))
+        d.rectangle([fx, y + h / 2, fx + w, y + h], fill=(210, 16, 52))
+
+
+def wave_row(d, x0, x1, y, color=(255, 255, 255), amp=3, step=18):
+    for wx in range(int(x0), int(x1) - 8, step):
+        d.arc([wx, y - amp, wx + 12, y + amp], start=200, end=340, fill=color, width=2)
+
+
+def v4_ukraine(d, b, region):
+    x0, y0, x1, y1 = b
+    w, h = x1 - x0, y1 - y0
+    base = scene_base(d, b, (255, 219, 170), (233, 199, 160), 0.74)
+    d.ellipse([x0 + 8, y0 + 8, x0 + 34, y0 + 30], fill=(255, 190, 90))
+    blocks = [(4, 34, 44, (214, 196, 178)), (42, 30, 56, (226, 205, 182)),
+              (76, 38, 50, (204, 184, 166)), (118, 30, 60, (220, 200, 180)),
+              (152, 34, 44, (210, 190, 170)), (190, 30, 42, (224, 204, 182))]
+    for dx, bw, bh, col in blocks:
+        bx, by = x0 + dx, base - bh
+        d.rectangle([bx, by, bx + bw, base], fill=col, outline=INK, width=2)
+        for wy in range(int(by) + 7, int(base) - 8, 11):
+            for wx in range(int(bx) + 5, int(bx + bw) - 6, 10):
+                d.rectangle([wx, wy, wx + 5, wy + 6], fill=(255, 236, 170))
+    mx, my = x0 + 82, base - 50
+    d.polygon([(mx, my), (mx + 10, my - 7), (mx + 18, my), (mx + 27, my - 5), (mx + 38, my)],
+              fill=(120, 100, 92), outline=INK)
+    d.ellipse([mx + 8, my - 8, mx + 30, my + 4], fill=(245, 120, 35))
+    d.ellipse([mx + 14, my - 12, mx + 26, my - 2], fill=(255, 190, 60))
+    for i, (sx, sy, sr) in enumerate([(104, 34, 9), (112, 27, 11), (122, 21, 12)]):
+        d.ellipse([x0 + sx - sr, y0 + sy - sr, x0 + sx + sr, y0 + sy + sr], fill=(150, 148, 152))
+    d.line([x0 + 16, y0 + 16, mx + 14, my - 6], fill=(176, 30, 40), width=3)
+    d.line([x0 + 30, y0 + 10, mx + 22, my - 8], fill=(90, 90, 110), width=2)
+    d.rectangle([x0 + 12, y0 + 12, x0 + 24, y0 + 18], fill=(60, 64, 84))
+    d.line([x0 + 10, y0 + 11, x0 + 26, y0 + 11], fill=(60, 64, 84), width=2)
+    num_plate(d, x0 + 6, y1 - 32, "24+", (176, 30, 40), size=24)
+    d.line([x0 + 22, y1 - 5, x0 + 22, y1 - 2], fill=INK, width=3)
+    for i, cx in enumerate((86, 104, 122)):
+        d.rectangle([x0 + cx - 5, y1 - 24, x0 + cx + 5, y1 - 2], fill=(255, 255, 255), outline=(150, 125, 85), width=1)
+        d.ellipse([x0 + cx - 3, y1 - 34, x0 + cx + 3, y1 - 24], fill=(245, 170, 40))
+    for cx in (154, 180, 206):
+        figure(d, x0 + cx, y1 - 1, 31)
+    for fx, col in [(142, (220, 60, 80)), (166, (245, 190, 60)), (194, (220, 60, 80)), (220, (245, 190, 60))]:
+        d.ellipse([x0 + fx, y1 - 7, x0 + fx + 6, y1 - 2], fill=col)
+
+
+def v4_kim(d, b, region):
+    x0, y0, x1, y1 = b
+    w, h = x1 - x0, y1 - y0
+    scene_base(d, b, (190, 226, 246), (214, 198, 164), 0.84)
+    d.polygon([(x0, y0 + 52), (x0 + 44, y0 + 24), (x0 + 92, y0 + 52)], fill=(110, 175, 110), outline=INK)
+    d.polygon([(x0 + 70, y0 + 52), (x0 + 118, y0 + 28), (x0 + 164, y0 + 52)], fill=(90, 160, 100), outline=INK)
+    d.rectangle([x0 + 126, y0 + 30, x1 - 8, y0 + 58], fill=(238, 226, 204), outline=INK, width=2)
+    d.polygon([(x0 + 122, y0 + 31), (x0 + 164, y0 + 24), (x1 - 4, y0 + 31)], fill=(150, 60, 50), outline=INK)
+    for wx in range(int(x0 + 134), int(x1 - 16), 14):
+        d.rectangle([wx, y0 + 38, wx + 8, y0 + 50], fill=(120, 170, 210))
+    for px, py, pr in [(104, 26, 7), (114, 22, 9), (125, 25, 7)]:
+        d.ellipse([x0 + px - pr, y0 + py - pr, x0 + px + pr, y0 + py + pr], fill=(255, 255, 255), outline=(170, 180, 190))
+    ty = y0 + 44
+    d.rectangle([x0 + 6, ty, x1 - 6, ty + 30], fill=(31, 78, 90), outline=INK, width=2)
+    d.rectangle([x0 + 6, ty, x1 - 6, ty + 8], fill=(176, 30, 36))
+    for wx in range(int(x0 + 14), int(x1 - 18), 17):
+        d.rectangle([wx, ty + 12, wx + 10, ty + 22], fill=(250, 240, 200))
+    num_plate(d, x0 + 82, ty + 5, "44", (255, 255, 255), size=22, fg=(176, 30, 36))
+    mini_flag(d, x0 + 22, y0 + 30, 16, 10, "china")
+    mini_flag(d, x0 + 48, y0 + 30, 16, 10, "nk")
+    for wx in range(int(x0 + 16), int(x1 - 14), 26):
+        d.ellipse([wx, ty + 27, wx + 11, ty + 38], fill=(35, 35, 40))
+    d.line([x0 + 4, y1 - 8, x1 - 4, y1 - 8], fill=(80, 80, 80), width=3)
+    for tx in range(int(x0 + 8), int(x1 - 8), 13):
+        d.line([tx, y1 - 11, tx, y1 - 5], fill=(120, 110, 95), width=2)
+    d.text((x0 + 8, y1 - 22), "1982", font=font(SANS_B, 9), fill=INK)
+    d.text((x1 - 34, y1 - 22), "2026", font=font(SANS_B, 9), fill=INK)
+
+
+def v4_india(d, b, region):
+    x0, y0, x1, y1 = b
+    scene_base(d, b, (255, 238, 205), (246, 221, 180), 0.82)
+    bx, by = x0 + 10, y0 + 36
+    d.rectangle([bx, by + 14, bx + 82, y1 - 12], fill=(240, 226, 196), outline=INK, width=2)
+    d.pieslice([bx + 18, by - 8, bx + 64, by + 28], start=180, end=360, fill=(214, 164, 92), outline=INK, width=2)
+    d.rectangle([bx + 38, by - 14, bx + 44, by - 4], fill=(214, 164, 92), outline=INK)
+    mini_flag(d, bx + 44, by - 24, 15, 9, "india")
+    for cx in range(int(bx + 8), int(bx + 78), 12):
+        d.rectangle([cx, by + 20, cx + 5, y1 - 16], fill=(255, 252, 244), outline=(160, 140, 110))
+    cx, cy = x0 + 156, y1 - 10
+    for r, col, rr in [(58, (244, 140, 30), 4.5), (44, (90, 160, 70), 4), (30, (165, 165, 165), 3.5)]:
+        for i in range(25):
+            ang = math.pi + (i / 24) * math.pi
+            px, py = cx + r * math.cos(ang), cy + r * 0.86 * math.sin(ang)
+            d.ellipse([px - rr, py - rr, px + rr, py + rr], fill=col, outline=INK)
+    num_plate(d, cx - 27, cy - 36, "850", (224, 123, 36), size=22)
+    d.text((cx - 30, cy - 8), "543 \u2192 850", font=font(SANS_B, 10), fill=INK)
+    d.rectangle([x0 + 16, y1 - 18, x0 + 52, y1 - 3], fill=(90, 120, 170), outline=INK, width=2)
+    d.rectangle([x0 + 26, y1 - 27, x0 + 42, y1 - 17], fill=(255, 255, 255), outline=INK)
+    d.line([x0 + 29, y1 - 21, x0 + 33, y1 - 18], fill=(27, 94, 32), width=2)
+    d.line([x0 + 33, y1 - 18, x0 + 40, y1 - 25], fill=(27, 94, 32), width=2)
+
+
+def v4_gaza(d, b, region):
+    x0, y0, x1, y1 = b
+    scene_base(d, b, (255, 232, 200), (120, 180, 225), 0.70)
+    tents = [(4, 66, 8, 30), (72, 58, 13, 30), (132, 46, 22, 30)]
+    for dx, tw, peak, basey in tents:
+        tx = x0 + dx
+        d.polygon([(tx, y0 + basey), (tx + tw / 2, y0 + peak), (tx + tw, y0 + basey)],
+                  fill=(255, 255, 255), outline=INK, width=2)
+        d.polygon([(tx + tw / 2 - 7, y0 + basey), (tx + tw / 2, y0 + peak + 9), (tx + tw / 2 + 7, y0 + basey)],
+                  fill=(70, 80, 100))
+    num_plate(d, x0 + 10, y0 + 15, "4,902", REGIONS[region], size=13)
+    wave_row(d, x0 + 4, x1 - 4, y1 - 5, (255, 255, 255), 2, 16)
+    wave_row(d, x0 + 12, x1 - 10, y1 - 10, (210, 240, 255), 2, 20)
+    for cx in (104, 126, 150):
+        figure(d, x0 + cx, y1 - 1, 18)
+
+
+def v4_riyadh(d, b, region):
+    x0, y0, x1, y1 = b
+    scene_base(d, b, (202, 231, 250), (242, 222, 186), 0.88)
+    towers = [(8, 20, 26), (34, 24, 34), (64, 18, 24), (146, 22, 24), (168, 14, 22)]
+    for dx, tw, th in towers:
+        d.rectangle([x0 + dx, y1 - 5 - th, x0 + dx + tw, y1 - 5], fill=(150, 175, 205), outline=INK, width=1)
+    tx = x0 + 112
+    d.rectangle([tx, y0 + 28, tx + 27, y1 - 4], fill=(70, 100, 145), outline=INK, width=2)
+    d.polygon([(tx + 13, y0 + 22), (tx + 27, y0 + 28), (tx, y0 + 28)], fill=(70, 100, 145), outline=INK)
+    for wy in range(int(y0 + 32), int(y1 - 10), 8):
+        d.rectangle([tx + 5, wy, tx + 10, wy + 4], fill=(255, 240, 170))
+        d.rectangle([tx + 17, wy, tx + 22, wy + 4], fill=(255, 240, 170))
+    d.arc([x0 + 24, y0 + 20, x0 + 120, y1 - 10], start=205, end=335, fill=(176, 30, 40), width=3)
+    bx, by = x0 + 100, y0 + 24
+    d.polygon([(bx, by - 8), (bx + 4, by - 2), (bx + 10, by - 3), (bx + 5, by + 2), (bx + 8, by + 8),
+               (bx, by + 4), (bx - 8, by + 8), (bx - 5, by + 2), (bx - 10, by - 3), (bx - 4, by - 2)],
+              fill=(245, 140, 35), outline=(176, 30, 40))
+    for fx, fy in [(112, 30), (120, 36), (108, 38), (126, 30)]:
+        d.polygon([(x0 + fx, y0 + fy), (x0 + fx + 5, y0 + fy + 2), (x0 + fx + 2, y0 + fy + 6)], fill=(90, 90, 100))
+    d.ellipse([x0 + 8, y1 - 24, x0 + 34, y1 - 2], fill=(255, 255, 255), outline=(193, 16, 46), width=2)
+    d.rectangle([x0 + 18, y1 - 20, x0 + 24, y1 - 6], fill=(193, 16, 46))
+    d.rectangle([x0 + 12, y1 - 15, x0 + 30, y1 - 11], fill=(193, 16, 46))
+    d.text((x0 + 38, y1 - 20), "4", font=font(SANS_B, 19), fill=(193, 16, 46))
+
+
+def v4_hormuz(d, b, region):
+    x0, y0, x1, y1 = b
+    d.rectangle([x0, y0, x1, y1], fill=(205, 235, 250))
+    d.rectangle([x0, y0 + 20, x1, y1], fill=(110, 175, 225))
+    d.polygon([(x0, y0 + 8), (x0 + 52, y0 + 20), (x0, y0 + 30)], fill=(232, 205, 160), outline=INK)
+    d.polygon([(x1, y0 + 22), (x1 - 44, y0 + 24), (x1, y0 + 32)], fill=(232, 205, 160), outline=INK)
+    hx0, hy = x0 + 36, y0 + 32
+    d.polygon([(hx0, hy), (hx0 + 116, hy), (hx0 + 104, hy + 13), (hx0 + 10, hy + 13)], fill=(52, 58, 72), outline=INK, width=2)
+    for i, col in enumerate([(220, 90, 60), (70, 150, 90), (70, 120, 200), (240, 180, 60)]):
+        d.rectangle([hx0 + 12 + i * 20, hy - 9, hx0 + 29 + i * 20, hy], fill=col, outline=INK)
+    d.rectangle([hx0 + 94, hy - 11, hx0 + 110, hy], fill=(240, 240, 235), outline=INK, width=2)
+    d.rectangle([hx0 + 98, hy - 8, hx0 + 106, hy - 3], fill=(90, 150, 210))
+    for mx, my in [(22, 40), (160, 42)]:
+        d.ellipse([x0 + mx - 5, y0 + my - 5, x0 + mx + 5, y0 + my + 5], fill=(45, 48, 58))
+        for ang in range(0, 360, 60):
+            ex = x0 + mx + 8 * math.cos(math.radians(ang))
+            ey = y0 + my + 8 * math.sin(math.radians(ang))
+            d.line([x0 + mx, y0 + my, ex, ey], fill=(45, 48, 58), width=2)
+    d.polygon([(x0 + 140, y0 + 34), (x0 + 148, y0 + 34), (x0 + 144, y0 + 27)], fill=(220, 60, 50), outline=INK)
+    wave_row(d, x0 + 6, x1 - 6, y1 - 5, (255, 255, 255), 2, 18)
+    num_plate(d, x0 + 6, y0 + 5, RECHECK["brent"], REGIONS[region], size=14)
+
+
+def v4_clipper(d, b, region):
+    x0, y0, x1, y1 = b
+    d.rectangle([x0, y0, x1, y0 + 18], fill=(178, 218, 246))
+    d.rectangle([x0, y0 + 18, x1, y0 + 34], fill=(148, 198, 238))
+    d.rectangle([x0, y0 + 34, x1, y1], fill=(122, 178, 230))
+    for sx, sy in [(18, 8), (44, 14), (70, 7), (96, 12), (128, 8), (160, 14), (30, 24), (170, 26)]:
+        d.ellipse([x0 + sx, y0 + sy, x0 + sx + 3, y0 + sy + 3], fill=(255, 255, 255))
+    ex, ey = x0 + 28, y0 + 32
+    d.ellipse([ex - 18, ey - 18, ex + 18, ey + 18], fill=(70, 150, 215), outline=INK, width=2)
+    d.ellipse([ex - 11, ey - 6, ex + 1, ey + 7], fill=(90, 190, 110))
+    d.ellipse([ex + 1, ey - 14, ex + 12, ey - 4], fill=(90, 190, 110))
+    d.ellipse([ex + 6, ey - 18, ex + 26, ey + 16], fill=(122, 178, 230))
+    jx, jy = x0 + 154, y0 + 38
+    d.ellipse([jx - 15, jy - 15, jx + 15, jy + 15], fill=(232, 170, 105), outline=INK, width=2)
+    d.arc([jx - 15, jy - 9, jx + 15, jy + 3], start=0, end=180, fill=(200, 120, 70), width=3)
+    d.arc([jx - 15, jy - 2, jx + 15, jy + 10], start=0, end=180, fill=(250, 220, 180), width=3)
+    d.ellipse([jx + 2, jy + 3, jx + 9, jy + 9], fill=(220, 90, 60))
+    for i in range(9):
+        t = i / 8
+        px = ex + 14 + t * (jx - ex - 26)
+        py = ey - 14 - math.sin(t * math.pi) * 10 + t * 10
+        d.ellipse([px - 1.5, py - 1.5, px + 1.5, py + 1.5], fill=(176, 30, 40))
+    sx, sy = x0 + 76, y0 + 18
+    d.rectangle([sx - 36, sy + 3, sx - 4, sy + 13], fill=(55, 95, 170), outline=INK, width=2)
+    d.rectangle([sx + 22, sy + 3, sx + 54, sy + 13], fill=(55, 95, 170), outline=INK, width=2)
+    for gx in range(int(sx - 32), int(sx - 6), 8):
+        d.line([gx, sy + 3, gx, sy + 13], fill=(170, 210, 250), width=1)
+    for gx in range(int(sx + 26), int(sx + 52), 8):
+        d.line([gx, sy + 3, gx, sy + 13], fill=(170, 210, 250), width=1)
+    d.rectangle([sx, sy, sx + 18, sy + 16], fill=(225, 228, 235), outline=INK, width=2)
+    d.ellipse([sx + 3, sy + 3, sx + 15, sy + 13], fill=(250, 240, 200), outline=INK)
+    num_plate(d, x0 + 56, y1 - 19, "20:14", (31, 78, 121), size=14)
+
+
+def v4_markets(d, b, region):
+    x0, y0, x1, y1 = b
+    d.rectangle([x0, y0, x1, y1], fill=(255, 250, 240))
+    for gy in range(int(y0 + 30), int(y1 - 4), 10):
+        d.line([x0 + 4, gy, x1 - 4, gy], fill=(230, 222, 205), width=1)
+    candles = [(88, 10, 21), (104, 15, 26), (120, 23, 33), (136, 27, 37), (152, 30, 40)]
+    for dx, top, bot in candles:
+        d.line([x0 + dx + 5, y0 + top - 3, x0 + dx + 5, y0 + bot + 3], fill=(150, 40, 40), width=2)
+        d.rectangle([x0 + dx, y0 + top, x0 + dx + 10, y0 + bot], fill=(205, 45, 45), outline=INK, width=1)
+    d.line([x0 + 86, y0 + 10, x0 + 162, y0 + 36], fill=(176, 30, 40), width=3)
+    d.polygon([(x0 + 162, y0 + 36), (x0 + 152, y0 + 34), (x0 + 158, y0 + 28)], fill=(176, 30, 40))
+    cx, cy = x0 + 42, y0 + 26
+    d.ellipse([cx - 17, cy - 17, cx + 17, cy + 17], fill=(245, 180, 45), outline=INK, width=2)
+    d.ellipse([cx - 12, cy - 12, cx + 12, cy + 12], outline=(190, 130, 25), width=2)
+    d.text((cx - 6, cy - 11), "B", font=font(SANS_B, 20), fill=(120, 75, 10))
+    for i, bh in enumerate([7, 10, 13, 16]):
+        bx = x0 + 122 + i * 13
+        d.rectangle([bx, y1 - 4 - bh, bx + 9, y1 - 4], fill=(60, 165, 90), outline=INK)
+    for bx, bh in [(66, 12), (76, 18), (86, 10)]:
+        d.rectangle([x0 + bx, y1 - 4 - bh, x0 + bx + 8, y1 - 4], fill=(70, 90, 130))
+    num_plate(d, x0 + 6, y0 + 4, "-11.8%", (176, 30, 40), size=15)
+
+
+def v4_huang(d, b, region):
+    x0, y0, x1, y1 = b
+    scene_base(d, b, (226, 246, 240), (240, 232, 205), 0.86)
+    for cx in range(int(x0 + 126), int(x1 - 8), 13):
+        d.rectangle([cx, y0 + 25, cx + 6, y1 - 8], fill=(245, 242, 232), outline=(170, 160, 140))
+    d.polygon([(x0 + 120, y0 + 25), (x0 + 150, y0 + 22), (x1 - 4, y0 + 25)], fill=(235, 226, 205), outline=(170, 160, 140))
+    cx, cy = x0 + 16, y0 + 5
+    for i in range(6):
+        px = cx + 4 + i * 8
+        d.line([px, cy - 3, px, cy], fill=(35, 55, 65), width=2)
+        d.line([px, cy + 42, px, cy + 46], fill=(35, 55, 65), width=2)
+    d.rectangle([cx, cy, cx + 46, cy + 42], fill=(35, 58, 68), outline=INK, width=2)
+    d.rectangle([cx + 12, cy + 11, cx + 34, cy + 31], fill=(120, 205, 125), outline=INK, width=2)
+    for tx, ty in [(6, 6), (22, 6), (38, 6), (6, 24), (38, 24), (22, 36)]:
+        d.line([cx + 23, cy + 21, cx + tx, cy + ty], fill=(150, 220, 160), width=2)
+    d.ellipse([cx + 34, cy + 18, cx + 58, cy + 42], outline=(90, 60, 140), width=3)
+    d.line([cx + 54, cy + 38, cx + 63, cy + 44], fill=(90, 60, 140), width=4)
+    for i in range(5):
+        px = cx + 58 + i * 9
+        py = cy + 18 + (i % 2) * 5
+        d.ellipse([px - 1.5, py - 1.5, px + 1.5, py + 1.5], fill=(193, 16, 46))
+    d.ellipse([cx + 102, cy + 18, cx + 108, cy + 24], fill=(193, 16, 46))
+    mx = x0 + 104
+    d.ellipse([mx, y0 + 22, mx + 12, y0 + 34], fill=(60, 60, 70), outline=INK)
+    d.line([mx + 6, y0 + 34, mx + 6, y1 - 8], fill=(60, 60, 70), width=3)
+    d.rectangle([x0 + 128, y1 - 16, x0 + 150, y1 - 8], fill=(130, 85, 45), outline=INK, width=2)
+    d.line([x0 + 139, y1 - 16, x0 + 158, y1 - 26], fill=(130, 85, 45), width=4)
+    num_plate(d, x0 + 66, y1 - 19, "-0.8%", REGIONS[region], size=14)
+
+
+def v4_nepal(d, b, region):
+    x0, y0, x1, y1 = b
+    scene_base(d, b, (211, 236, 250), (110, 175, 225), 0.74)
+    peaks = [(2, 58, 8), (52, 66, 5), (108, 58, 22), (150, 34, 24)]
+    for dx, pw, peak in peaks:
+        px = x0 + dx
+        d.polygon([(px, y0 + 38), (px + pw / 2, y0 + peak), (px + pw, y0 + 38)],
+                  fill=(150, 165, 185), outline=INK, width=2)
+        d.polygon([(px + pw / 2 - 8, y0 + peak + 9), (px + pw / 2, y0 + peak), (px + pw / 2 + 8, y0 + peak + 9)],
+                  fill=(255, 255, 255))
+    hx, hy = x0 + 58, y0 + 10
+    d.ellipse([hx, hy, hx + 20, hy + 9], fill=(220, 90, 50), outline=INK, width=1)
+    d.line([hx - 8, hy - 3, hx + 28, hy - 3], fill=INK, width=2)
+    d.line([hx + 20, hy + 4, hx + 32, hy + 1], fill=INK, width=2)
+    d.line([hx + 10, hy + 9, hx + 10, hy + 16], fill=INK, width=1)
+    d.polygon([(x0 + 78, y1 - 12), (x0 + 112, y1 - 12), (x0 + 104, y1 - 4), (x0 + 86, y1 - 4)],
+              fill=(240, 150, 55), outline=INK, width=2)
+    figure(d, x0 + 95, y1 - 8, 13)
+    for hx2 in (140, 158):
+        d.rectangle([x0 + hx2, y0 + 34, x0 + hx2 + 14, y0 + 42], fill=(250, 240, 220), outline=INK)
+        d.polygon([(x0 + hx2 - 2, y0 + 34), (x0 + hx2 + 7, y0 + 29), (x0 + hx2 + 16, y0 + 34)], fill=(180, 80, 60))
+    wave_row(d, x0 + 4, x1 - 4, y1 - 4, (255, 255, 255), 2, 18)
+    num_plate(d, x0 + 6, y1 - 20, "3,915", REGIONS[region], size=14)
+
+
+def v4_seoul(d, b, region):
+    x0, y0, x1, y1 = b
+    scene_base(d, b, (232, 240, 250), (238, 228, 205), 0.86)
+    d.polygon([(x0 + 20, y0 + 20), (x0 + 70, y0 + 8), (x0 + 120, y0 + 20)], fill=(238, 230, 212), outline=INK, width=2)
+    d.rectangle([x0 + 20, y0 + 20, x0 + 120, y0 + 26], fill=(220, 210, 188), outline=INK)
+    for cx in range(int(x0 + 28), int(x0 + 116), 15):
+        d.rectangle([cx, y0 + 26, cx + 8, y0 + 42], fill=(252, 250, 244), outline=(160, 150, 130), width=1)
+    d.rectangle([x0 + 16, y0 + 42, x0 + 124, y0 + 46], fill=(220, 210, 188), outline=INK)
+    d.arc([x0 + 10, y0 + 14, x0 + 38, y0 + 34], start=20, end=160, fill=(190, 145, 35), width=3)
+    d.ellipse([x0 + 20, y0 + 30, x0 + 29, y0 + 39], fill=(245, 200, 70), outline=INK)
+    d.rectangle([x0 + 76, y0 + 28, x0 + 106, y0 + 38], fill=(130, 85, 45), outline=INK, width=2)
+    d.line([x0 + 100, y0 + 37, x0 + 122, y1 - 8], fill=(130, 85, 45), width=5)
+    d.rectangle([x0 + 70, y1 - 8, x0 + 112, y1 - 3], fill=(90, 60, 30), outline=INK)
+    for gx in range(int(x0 + 156), int(x1 - 6), 7):
+        d.line([gx, y0 + 26, gx, y1 - 6], fill=(90, 95, 110), width=2)
+    d.line([x0 + 154, y0 + 26, x1 - 6, y0 + 26], fill=(90, 95, 110), width=2)
+    num_plate(d, x0 + 116, y1 - 20, "5 YEARS", REGIONS[region], size=13)
+
+
+def v4_climate(d, b, region):
+    x0, y0, x1, y1 = b
+    scene_base(d, b, (255, 232, 192), (238, 214, 170), 0.76)
+    sx, sy = x0 + 20, y0 + 16
+    for ang in range(0, 360, 45):
+        ex = sx + 13 * math.cos(math.radians(ang))
+        ey = sy + 13 * math.sin(math.radians(ang))
+        d.line([sx, sy, ex, ey], fill=(245, 170, 40), width=3)
+    d.ellipse([sx - 9, sy - 9, sx + 9, sy + 9], fill=(255, 190, 50), outline=INK, width=2)
+    tx = x0 + 66
+    d.rounded_rectangle([tx, y0 + 3, tx + 13, y0 + 30], radius=6, fill=(255, 255, 255), outline=INK, width=2)
+    d.rectangle([tx + 4, y0 + 7, tx + 9, y0 + 30], fill=(215, 35, 35))
+    d.ellipse([tx - 3, y0 + 27, tx + 16, y0 + 39], fill=(215, 35, 35), outline=INK, width=2)
+    for ty in range(int(y0 + 8), int(y0 + 28), 5):
+        d.line([tx + 13, ty, tx + 19, ty], fill=INK, width=1)
+    d.polygon([(x0 + 4, y1 - 9), (x0 + 58, y1 - 12), (x0 + 70, y1), (x0 + 4, y1)], fill=(214, 178, 128), outline=INK)
+    d.line([x0 + 14, y1 - 8, x0 + 28, y1 - 3], fill=(120, 85, 50), width=2)
+    d.line([x0 + 34, y1 - 10, x0 + 46, y1 - 4], fill=(120, 85, 50), width=2)
+    d.rectangle([x0 + 104, y1 - 13, x1 - 2, y1], fill=(110, 175, 225))
+    wave_row(d, x0 + 106, x1 - 4, y1 - 7, (255, 255, 255), 2, 16)
+    d.arc([x0 + 116, y0 + 21, x0 + 146, y0 + 37], start=40, end=330, fill=(31, 120, 180), width=3)
+    d.arc([x0 + 124, y0 + 25, x0 + 139, y0 + 33], start=40, end=330, fill=(90, 170, 220), width=2)
+    num_plate(d, x0 + 34, y0 + 3, "+3.6\u00b0C", (193, 16, 46), size=13)
+
+
+def v4_haiti(d, b, region):
+    x0, y0, x1, y1 = b
+    scene_base(d, b, (216, 240, 250), (232, 214, 180), 0.80)
+    for dx, tw, top in [(62, 30, 9), (98, 26, 15), (140, 24, 23)]:
+        tx = x0 + dx
+        d.polygon([(tx, y1 - 9), (tx + 5, y0 + top), (tx + tw - 5, y0 + top), (tx + tw, y1 - 9)],
+                  fill=(168, 176, 188), outline=INK, width=2)
+        d.ellipse([tx + 4, y0 + top - 3, tx + tw - 4, y0 + top + 3], fill=(240, 245, 248), outline=INK)
+    d.rectangle([x0 + 88, y0 + 24, x0 + 138, y1 - 9], fill=(205, 212, 220), outline=INK, width=2)
+    for wx in range(int(x0 + 94), int(x0 + 132), 10):
+        d.rectangle([wx, y0 + 28, wx + 6, y0 + 33], fill=(120, 170, 210))
+    mini_flag(d, x0 + 12, y0 + 8, 20, 12, "haiti")
+    d.rectangle([x0 + 102, y1 - 15, x0 + 144, y1 - 4], fill=(70, 90, 70), outline=INK, width=2)
+    d.rectangle([x0 + 112, y1 - 19, x0 + 130, y1 - 15], fill=(70, 90, 70), outline=INK)
+    for wx in (110, 132):
+        d.ellipse([x0 + wx, y1 - 7, x0 + wx + 7, y1 - 1], fill=(35, 35, 40))
+    d.line([x0 + 42, y1 - 16, x0 + 42, y1 - 2], fill=INK, width=3)
+    d.line([x0 + 42, y1 - 14, x0 + 100, y1 - 14], fill=(220, 60, 50), width=3)
+    for cx in (52, 68, 84):
+        figure(d, x0 + cx, y1 - 1, 18)
+    num_plate(d, x0 + 6, y1 - 18, "2,500", REGIONS[region], size=13)
+
+
+ART = {"ukraine": v4_ukraine, "kim": v4_kim, "india": v4_india, "gaza": v4_gaza,
+       "riyadh": v4_riyadh, "hormuz": v4_hormuz, "clipper": v4_clipper,
+       "markets": v4_markets, "huang": v4_huang, "nepal": v4_nepal,
+       "seoul": v4_seoul, "climate": v4_climate, "haiti": v4_haiti}
 
 LAYOUT = {"art": {}, "chips": {}, "chip_art_std": {}, "pins": [], "map_box": None, "panels": {}, "also_count": len(ALSO)}
 IMG_REF = {}
@@ -658,7 +1053,7 @@ def main():
     LAYOUT["masthead"] = {"kicker_baseline": 43, "kicker_width": round(kw_, 1),
                           "date_bbox": [db[0], db[1], db[2], db[3]], "dek_top": 104}
     # dek band
-    d.rectangle([MARGIN, 104, CONTENT_R, 128], fill=RED_BAND)
+    d.rectangle([MARGIN, 104, CONTENT_R, 128], fill=DEK_BLUE)
     dek = "Kyiv hit for a third straight day \u00b7 Kim ends 44-year-first state visit \u00b7 India votes 177\u201365 to grow parliament \u00b7 Bitcoin plunges 11.8%"
     df, _ = fit_font(d, dek, SANS_B, 15, CONTENT_R - MARGIN - 16)
     d.text((MARGIN + 8, 109), dek, font=df, fill=(255, 255, 255))
@@ -690,7 +1085,7 @@ def main():
             p = PANELS[3 + row * 5 + col]
             draw_panel(d, p, 35 + col * 192.5, yy, 184, 160)
     # ALSO header
-    d.rectangle([MARGIN, 750, CONTENT_R, 772], fill=NAVY)
+    d.rectangle([MARGIN, 750, CONTENT_R, 772], fill=RED_BAND)
     d.text((MARGIN + 8, 755), "ALSO TODAY \u2014 33 MORE STORIES", font=font(SANS_B, 12), fill=(255, 255, 255))
     counts = region_counts()
     hdr = " \u00b7 ".join(f"{r} {counts[r]}" for r in ["Europe", "SE Asia", "Mid. East", "E. Asia", "Latin Am."])
