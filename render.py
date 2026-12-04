@@ -186,37 +186,37 @@ PANELS = [
 ]
 
 ALSO = [
-    (14, "Africa", "Gambia campaign ends Thu; 7 candidates, election Sat; 1,146,474 voters"),
-    (15, "Europe", "NICE backs Wegovy for fatty liver; 62.9% v 34.3%; rollout mid-2027"),
-    (16, "N. America", "Fort Hood execution postponed to Sat; SCOTUS plea pending Thu"),
+    (14, "Africa", "Gambia campaign ends Thu; 7 candidates, election Sat"),
+    (15, "Europe", "NICE backs Wegovy (fatty liver) 62.9% v 34.3%; mid-2027 rollout"),
+    (16, "N. America", "Fort Hood execution off to Sat; SCOTUS plea pending Thu"),
     (17, "Europe", "Game 8 drawn in Geneva; Sindarov leads Gukesh 5\u20133"),
     (18, "Latin Am.", RECHECK["mexico"]),
     (19, "Mid. East", "Six partners break with Bennett Thu (Reuters)"),
     (20, "Latin Am.", "Mercosur: first EU trade council Thu; no Lula\u2013Milei meeting"),
     (21, "E. Asia", "Katayama\u2013Bessent pledge urgent coordination; yen ~160.9"),
     (22, "N. America", "ISM Services 55.8; jobless claims 181K, lowest since 1969"),
-    (23, "Europe", "EU Thu: ministers agree 8 steps to cut Russian tourist visas to minimum"),
-    (24, "Mid. East", "Rafah ISF: Morocco, Kosovo, Albania agree to send troops (Thu)"),
+    (23, "Europe", "EU Thu: 8 steps to cut Russian tourist visas to minimum"),
+    (24, "Mid. East", "Rafah ISF Thu: Morocco, Kosovo, Albania to send troops"),
     (25, "N. America", RECHECK["us_closes"]),
-    (26, "E. Asia", "Japan Thu vows alert after China patrols; Wed scramble vs H-6 + 2\u00d7Y-9"),
+    (26, "E. Asia", "Japan Thu vows alert after China patrols; Wed H-6 scramble"),
     (27, "Europe", "UNESCO inscribes Estonia mumming Thu"),
     (28, "SE Asia", "Duterte trial: Ressa completes ICC testimony Thu"),
-    (29, "Latin Am.", "Brazil Thu: EC 142 security amendment enacted; new Public Security ministry"),
-    (30, "Latin Am.", "Argentina: BHP/Lundin approve $8.7bn Vicu\u00f1a copper Stage 1 Thu"),
-    (31, "Africa", "Sudan drone hits CARE Nyala Thu; UNICEF Thu monitors S. Kivu flight to Burundi"),
-    (32, "Africa", "Cape Town: forensic teams deploy Thu; 122 bodies, 30 identified"),
-    (33, "Oceania", "Bondi survivors recall attack Thu, ahead of 14 Dec anniversary (15 killed)"),
+    (29, "Latin Am.", "Brazil: EC 142 enacted Thu; new security ministry"),
+    (30, "Latin Am.", "Argentina Thu: $8.7bn Vicu\u00f1a Stage 1 approved (BHP/Lundin)"),
+    (31, "Africa", "Sudan: CARE Nyala drone strike Thu; UNICEF Kivu flight watch"),
+    (32, "Africa", "Cape Town Thu: forensic teams deploy; 122 bodies, 30 ID'd"),
+    (33, "Oceania", "Bondi survivors recall attack Thu (15 killed); anniversary 14 Dec"),
     (34, "Europe", "Spain: PP+Vox negotiating team announced Thu"),
-    (35, "Europe", "Paris Thu: Denmark signs French nuclear-deterrence declaration"),
+    (35, "Europe", "Paris Thu: Denmark signs French nuclear declaration"),
     (36, "Europe", "Italy rail strike begins 21:00 Thu"),
     (37, "SE Asia", "New Asia Forum opens in Bali; $30bn target"),
-    (38, "Europe", "Brussels Thu: Meta prelim. found in breach of DSA on scam ads; Meta rejects"),
+    (38, "Europe", "EU Thu: Meta prelim. in breach of DSA (scam ads); Meta rejects"),
     (39, "Global", "Disability Day: 1.3bn people, 1 in 6 (WHO)"),
-    (40, "SE Asia", "Papua Thu: Komnas HAM toll 11, urges restraint; chiefs fly in (AP: 17 Wed)"),
+    (40, "SE Asia", "Papua: Komnas HAM toll 11 Thu, urges restraint; AP Wed 17"),
     (41, "Oceania", "M5.3 quake off Mackay Thu; no injuries"),
-    (42, "SE Asia", "Malaysia Thu: ex-PM Muhyiddin fully acquitted of sedition (clemency)"),
-    (43, "SE Asia", "Thailand Thu: gunman kills pregnant woman, 26, wounds boy, 10; suspect, 20, held"),
-    (44, "SE Asia", "Singapore Thu: UOB-Kay Hian breach ~85,000 (found 30 Nov); MAS alert"),
+    (42, "SE Asia", "Malaysia Thu: Muhyiddin acquitted of sedition (clemency)"),
+    (43, "SE Asia", "Thailand Thu: pregnant woman shot dead, boy hurt; suspect held"),
+    (44, "SE Asia", "Singapore Thu: UOB breach ~85,000 (found 30 Nov); MAS alert"),
     (45, "Europe", RECHECK["tottenham"]),
     (46, "S. Asia", "Hasina audio Thu defers 16 Dec return to by 31 Dec (unverified)"),
 ]
@@ -640,13 +640,23 @@ def main():
     img = Image.new("RGB", (W, H), PAPER)
     IMG_REF["img"] = img
     d = ImageDraw.Draw(img)
-    # masthead (Ora: our own identity, title centered): navy kicker bar, centered serif title + date line
+    # masthead (Ora: date dominant, title small; our centered identity): navy kicker bar,
+    # small red tracked title kicker with flanking rules, giant centered date line
     d.rectangle([0, 0, W, 26], fill=NAVY)
     d.text((MARGIN, 7), "46 STORIES \u00b7 9 REGIONS \u00b7 13 SCENES", font=font(SANS_B, 11), fill=(255, 255, 255))
     rt = "THURSDAY 3 DECEMBER 2026"
     d.text((CONTENT_R - text_w(d, rt, font(SANS_B, 11)), 7), rt, font=font(SANS_B, 11), fill=(255, 255, 255))
-    d.text((W // 2, 72), "THE WORLD IN ONE DAY", font=font(SERIF_B, 58), fill=INK, anchor="ms")
-    d.text((W // 2, 100), "Thursday, 3 December 2026", font=font(SERIF_B, 22), fill=RED_BAND, anchor="ms")
+    kf = font(SANS_B, 16)
+    kw_ = tracked_w(d, "THE WORLD IN ONE DAY", kf, 4)
+    kx = W // 2 - kw_ / 2
+    tracked_text(d, (kx, 43), "THE WORLD IN ONE DAY", kf, RED_BAND, 4)
+    d.line([MARGIN, 37, kx - 14, 37], fill=RED_BAND, width=2)
+    d.line([kx + kw_ + 14, 37, CONTENT_R, 37], fill=RED_BAND, width=2)
+    d.text((W // 2, 89), "Thursday 3 December 2026", font=font(SERIF_B, 62), fill=INK, anchor="ms")
+    # masthead geometry for QA probes (date bbox must clear the dek band at y=104)
+    db = d.textbbox((W // 2, 89), "Thursday 3 December 2026", font=font(SERIF_B, 62), anchor="ms")
+    LAYOUT["masthead"] = {"kicker_baseline": 43, "kicker_width": round(kw_, 1),
+                          "date_bbox": [db[0], db[1], db[2], db[3]], "dek_top": 104}
     # dek band
     d.rectangle([MARGIN, 104, CONTENT_R, 128], fill=RED_BAND)
     dek = "Kyiv hit for a third straight day \u00b7 Kim ends 44-year-first state visit \u00b7 India votes 177\u201365 to grow parliament \u00b7 Bitcoin plunges 11.8%"
@@ -686,18 +696,22 @@ def main():
     hdr = " \u00b7 ".join(f"{r} {counts[r]}" for r in ["Europe", "SE Asia", "Mid. East", "E. Asia", "Latin Am."])
     hf, _ = fit_font(d, hdr, SANS, 10, 430)
     d.text((CONTENT_R - 8 - text_w(d, hdr, hf), 756), hdr, font=hf, fill=(255, 255, 255))
-    # ALSO rows (column-major: 14-24, 25-35, 36-46); one uniform type size for every line
-    colw = (CONTENT_R - MARGIN - 16) / 3
-    asize = 10.5
-    while asize > 7.5 and any(text_w(d, t, font(SANS, asize)) > colw - 22 for _, _, t in ALSO):
-        asize -= 0.25
-    LAYOUT["also_font_size"] = asize
+    # ALSO rows (column-major: 14-24, 25-35, 36-46); first-version type size restored:
+    # 10.5px nominal per line (Ora: recheck's uniform 7.75px read too small), fitted
+    # per line in 0.25 steps with a 9.5 floor; columns widened (gap 6, text offset 17)
+    colw = (CONTENT_R - MARGIN - 12) / 3
+    also_sizes = {}
     for i, (n, region, txt) in enumerate(ALSO):
         col, row = i // 11, i % 11
-        ax = MARGIN + col * (colw + 8)
+        ax = MARGIN + col * (colw + 6)
         ay = 776 + row * 15.5
+        asize = 10.5
+        while asize > 9.5 and text_w(d, txt, font(SANS, asize)) > colw - 19:
+            asize -= 0.25
+        also_sizes[str(n)] = asize
         d.text((ax, ay), str(n), font=font(SANS_B, 10), fill=REGIONS[region])
-        d.text((ax + 20, ay), txt, font=font(SANS, asize), fill=INK)
+        d.text((ax + 17, ay), txt, font=font(SANS, asize), fill=INK)
+    LAYOUT["also_font_sizes"] = also_sizes
     # DATE CHECK
     d.rectangle([MARGIN, 942, CONTENT_R, 1010], fill=(255, 253, 248), outline=(205, 195, 175), width=1)
     d.rounded_rectangle([MARGIN + 7, 947, MARGIN + 97, 962], radius=3, fill=(193, 16, 46))
