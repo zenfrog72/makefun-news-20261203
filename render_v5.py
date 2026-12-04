@@ -18,6 +18,15 @@ intraday low ($50,785, -13.7% vs the Wed close) so the close and the
 intraday extreme are never conflated. Full market audit:
 V5.2-MARKET-AUDIT.md (Brent caption labelled settle, Dow/Nasdaq labelled
 close, yen labelled a Thu snapshot, Vicuna approver wording fixed).
+
+v5.3 DeepSeek-check fixes (text only; art/map/ALSO/summary/BTC unchanged):
+KPI Ukraine labels name the Wed barrage referent; hero headlines carry
+the Thu peg; hero-1 dek marks the 36-hurt figure as the by-night settle;
+Nepal cons carries the so-far marker (fallback wording, 1 line); Seoul
+cons uses the forfeiture-upheld verb; footer gains the Thu 23:59 UTC
+data cut-off. Panel 9/11 headline swaps and the panel-8 source swap
+measured over budget at current type sizes and were not applied (see
+V5-BUILD.md section v5.3 for the measured widths).
 """
 import json
 import math
@@ -104,17 +113,17 @@ def darken(c, f=0.75):
 # Every numeral appears once per panel across art pill / dek / cons (KPI repeat allowed).
 PANELS = [
     dict(n=1, hero=True, region="Europe", place="KYIV", pill="24+",
-         head="Kyiv hit for a third straight day",
-         dek="Thu strikes kill five in Kyiv, 36 hurt (mayor), mall roof hit. Kyiv declares Fri mourning.",
+         head="Kyiv hit Thu for third straight day",
+         dek="Thu strikes kill five in Kyiv, 36 hurt by night (mayor), mall roof hit. Kyiv declares Fri mourning.",
          cons="Wed barrage: 90+ hurt. Kharkiv mourns Thu.",
          src="REUTERS \u00b7 AP \u00b7 AFP", chip="CONFIRMED", art="ukraine"),
     dict(n=2, hero=True, region="E. Asia", place="BEIJING", pill="STATE VISIT",
-         head="Kim ends first state visit, heads home",
+         head="Kim departs Thu, ends first state visit",
          dek="Train left Beijing Wed for Tianjin; Kim toured Tianjin Thu, departed for home.",
          cons="Seventh China visit; 21-gun salute Tue.",
          src="REUTERS \u00b7 YONHAP", chip="REPORTED", art="kim"),
     dict(n=3, hero=True, region="S. Asia", place="NEW DELHI", pill="177\u201365",
-         head="India votes to grow parliament",
+         head="India votes Thu to grow parliament",
          dek="Rajya Sabha passes Thu; Lok Sabha 363\u2013166 Tue. 14 states must ratify.",
          cons="33% women's reservation aimed for 2029.",
          src="ANI \u00b7 HINDU BUSINESSLINE", chip="RESULT", art="india"),
@@ -151,12 +160,12 @@ PANELS = [
     dict(n=10, hero=False, region="S. Asia", place="KATHMANDU", pill="3,915",
          head="Nepal declares toll Thu",
          dek="Aug flood: 3,292 Nepalis, 623 foreigners.",
-         cons="19 countries; 1,464 bodies found.",
+         cons="19 countries; 1,464 found so far.",
          src="AP \u00b7 REUTERS \u00b7 AFP", chip="OFFICIAL", art="nepal"),
     dict(n=11, hero=False, region="E. Asia", place="SEOUL", pill="5 YEARS",
          head="First lady term upheld",
          dek="Thu ruling on martial-law anniversary; nine years total.",
-         cons="24.4m won forfeited Thu.",
+         cons="24.4m won forfeiture upheld Thu",
          src="REUTERS \u00b7 KOREA JOONGANG DAILY", chip="RESULT", art="seoul"),
     dict(n=12, hero=False, region="Global", place="CLIMATE", pill="+3.6\u00b0C",
          head="WMO: heat risk rises",
@@ -211,7 +220,8 @@ DATE_L1 = ("Mauritania boat 28 Nov\u20131 Dec (224 unconfirmed) \u00b7 November 
            "Asia floods 1,400 = 2025 \u00b7 Epstein votes 1\u20132 Dec")
 DATE_L2 = ("California storm 1\u20132 Dec \u00b7 West Bank fires 30 Nov\u20131 Dec \u00b7 SCOTUS AR-15 Wed \u00b7 Cerebras 1 Dec \u00b7 "
            "Myanmar bus 29 Nov \u00b7 Korea budget Wed \u00b7 Spain vote 29 Nov")
-FOOTER = "Every story happened or was first reported on Thursday 3 December 2026 (any time zone). Scenes are drawn, not photographs."
+FOOTER = ("Every story happened or was first reported on Thursday 3 December 2026 (any time zone). "
+          "Scenes are drawn, not photographs. Data through Thu 23:59 UTC \u2014 tolls and markets may move after publication.")
 
 PINS = [  # (story, lat, lon, region, dx, dy)
     (1, 50.45, 30.52, "Europe", -3, -3), (2, 39.90, 116.40, "E. Asia", -8, -2),
@@ -735,7 +745,7 @@ def main():
     d.line([MX, 132, CR, 132], fill=RED, width=2)
     d.text((MX + 4, 140), "THURSDAY", font=F(SANS_B, 11), fill=RED)
     d.text((MX + 4, 154), "IN NUMBERS", font=F(SANS_B, 11), fill=RED)
-    kpis = [("24+ WED", "UKRAINE DEAD", "FLOOR"), ("44", "YEARS SINCE", "LAST VISIT"),
+    kpis = [("24+ WED", "WED BARRAGE", "DEAD \u00b7 FLOOR"), ("44", "YEARS SINCE", "LAST VISIT"),
             ("850", "INDIA SEAT", "CEILING"), ("\u221210.4%", "BITCOIN", "THU CLOSE"),
             ("20:14", "CLIPPER", "FLYBY UTC"), ("3,915", "NEPAL", "DECLARED DEAD")]
     cell0 = MX + 92
