@@ -6,6 +6,10 @@ Fresh implementation from V5-DIAGNOSIS.md section 8: map bottom-left,
 panel, sourced ALSO lines, prominent DATE CHECK. Facts preserved from
 RECHECK.md; Mackay pictured after two-wire verification (ABC + Xinhua).
 Deterministic output.
+
+v5.1 micro-fix: hero-1 Thu/Wed split number bar (5 DEAD THU / 24+ DEAD WED)
+with enlarged flame/scorch, KPI superscripts removed and 24+ numeral
+carrying WED, Nepal headline reframed as a declaration.
 """
 import json
 import math
@@ -137,7 +141,7 @@ PANELS = [
          cons="Confirm Dec 10; CEO back 23 Nov.",
          src="REUTERS \u00b7 WSJ", chip="CONFIRMED", art="huang"),
     dict(n=10, hero=False, region="S. Asia", place="KATHMANDU", pill="3,915",
-         head="Nepal flood dead Thu",
+         head="Nepal declares toll Thu",
          dek="Aug flood: 3,292 Nepalis, 623 foreigners.",
          cons="19 countries; 1,464 bodies found.",
          src="AP \u00b7 REUTERS \u00b7 AFP", chip="OFFICIAL", art="nepal"),
@@ -248,27 +252,38 @@ def sky_ground(d, b, sky, ground, frac=0.78):
 
 
 def a_ukraine(d, b, rc):
+    # v5.1: building sits on the 32px Thu/Wed number bar (drawn in draw_panel);
+    # flame enlarged and roof scorch added so damage reads at 300px.
     x0, y0, x1, y1 = b
     w, h = x1 - x0, y1 - y0
-    base = sky_ground(d, b, (255, 222, 175), (238, 205, 165), 0.86)
+    base = y1 - 32
+    sky_ground(d, b, (255, 222, 175), (238, 205, 165), (base - y0) / h)
     bx0, bx1 = x0 + w * 0.07, x0 + w * 0.93
-    by = y0 + h * 0.30
+    by = y0 + h * 0.34
     d.rectangle([bx0, by, bx1, base], fill=(226, 205, 182))
-    d.rectangle([bx0, by, bx1, by + h * 0.10], fill=(198, 172, 148))
+    d.rectangle([bx0, by, bx1, by + 8], fill=(198, 172, 148))
     cols = max(6, int(w / 34))
-    rows = 3
-    for r in range(rows):
+    for r in range(2):
         for c in range(cols):
             wx = bx0 + 10 + c * ((bx1 - bx0 - 20) / cols)
-            wy = by + h * 0.16 + r * h * 0.17
-            lit = (r * cols + c) % 3 != 0
-            d.rectangle([wx, wy, wx + 12, wy + h * 0.10], fill=(255, 236, 170) if lit else (120, 130, 150))
+            wy = by + 12 + r * 13
+            if r == 0 and c in (5, 6):
+                fill = (70, 58, 50)  # burnt-out windows under the flame
+            elif (r * cols + c) % 3 != 0:
+                fill = (255, 236, 170)
+            else:
+                fill = (120, 130, 150)
+            d.rectangle([wx, wy, wx + 14, wy + 8], fill=fill)
     fx, fy = x0 + w * 0.62, by
-    d.polygon([(fx - 24, fy + 5), (fx - 9, fy - h * 0.22), (fx + 3, fy - h * 0.07),
-               (fx + 12, fy - h * 0.27), (fx + 27, fy + 5)], fill=(245, 120, 35))
-    d.polygon([(fx - 10, fy + 4), (fx, fy - h * 0.14), (fx + 12, fy + 4)], fill=(255, 195, 60))
-    d.ellipse([fx - 4, fy - h * 0.30, fx + 16, fy - h * 0.14], fill=(150, 148, 152))
-    d.ellipse([fx + 8, fy - h * 0.36, fx + 30, fy - h * 0.20], fill=(165, 163, 168))
+    d.polygon([(fx - 34, by + 8), (fx - 18, by - 2), (fx + 6, by + 3),
+               (fx + 22, by - 3), (fx + 36, by + 8)], fill=(92, 78, 70))
+    d.polygon([(fx - 38, fy + 6), (fx - 16, fy - 30), (fx - 2, fy - 10),
+               (fx + 14, fy - 34), (fx + 28, fy - 12), (fx + 40, fy + 6)], fill=(245, 120, 35))
+    d.polygon([(fx - 18, fy + 5), (fx - 4, fy - 18), (fx + 8, fy - 6),
+               (fx + 18, fy + 5)], fill=(255, 195, 60))
+    d.polygon([(fx - 6, fy + 5), (fx + 2, fy - 9), (fx + 10, fy + 5)], fill=(255, 230, 150))
+    d.ellipse([fx + 22, fy - 32, fx + 52, fy - 14], fill=(150, 148, 152))
+    d.ellipse([fx - 52, fy - 26, fx - 26, fy - 10], fill=(165, 163, 168))
     d.polygon([(bx0 + 6, by + 4), (bx0 + w * 0.10, by - 3), (bx0 + w * 0.16, by + 4)], fill=(150, 130, 115))
 
 
@@ -551,13 +566,28 @@ def draw_panel(d, p, x, y, w, h):
     ns = str(p["n"])
     nf = F(SANS_B, 12 if hero else 10)
     d.text((bx + bd / 2 - tw(d, ns, nf) / 2, by + bd / 2 - 7), ns, font=nf, fill=(255, 255, 255))
-    # stat pill overlay bottom-right
-    pf, _ = fit(d, p["pill"], SANS_B, 12 if hero else 11, w * 0.55, min_size=9)
-    pw = tw(d, p["pill"], pf) + 14
-    ph = 19 if hero else 17
-    px1, py1 = ab[2] - 5, ab[3] - 5
-    d.rounded_rectangle([px1 - pw, py1 - ph, px1, py1], radius=4, fill=RED)
-    d.text((px1 - pw + 7, py1 - ph + 2), p["pill"], font=pf, fill=(255, 255, 255))
+    # stat pill overlay bottom-right; hero 1 gets a split Thu/Wed number bar
+    # (v5.1: both tolls legible at 300px, no micro-labels)
+    if p["n"] == 1:
+        bar_y0 = ab[3] - 32
+        split_x = ab[0] + 144
+        d.rectangle([ab[0], bar_y0, split_x, ab[3]], fill=RED)
+        d.rectangle([split_x, bar_y0, ab[2], ab[3]], fill=NAVY)
+        d.line([split_x, bar_y0, split_x, ab[3]], fill=(255, 255, 255), width=2)
+        bf = F(SANS_B, 21)
+        assert tw(d, "5 DEAD THU", bf) <= 144 - 12, "hero1 Thu bar text too wide"
+        assert tw(d, "24+ DEAD WED", bf) <= (ab[2] - split_x) - 12, "hero1 Wed bar text too wide"
+        d.text(((ab[0] + split_x) / 2, ab[3] - 16), "5 DEAD THU", font=bf,
+               fill=(255, 255, 255), anchor="mm")
+        d.text(((split_x + ab[2]) / 2, ab[3] - 16), "24+ DEAD WED", font=bf,
+               fill=(255, 255, 255), anchor="mm")
+    else:
+        pf, _ = fit(d, p["pill"], SANS_B, 12 if hero else 11, w * 0.55, min_size=9)
+        pw = tw(d, p["pill"], pf) + 14
+        ph = 19 if hero else 17
+        px1, py1 = ab[2] - 5, ab[3] - 5
+        d.rounded_rectangle([px1 - pw, py1 - ph, px1, py1], radius=4, fill=RED)
+        d.text((px1 - pw + 7, py1 - ph + 2), p["pill"], font=pf, fill=(255, 255, 255))
     # text zone
     pad = 7
     tx = x + pad
@@ -692,24 +722,24 @@ def main():
     df, _ = fit(d, dek, SANS_B, 13, CR - MX - 16, min_size=10)
     d.text((MX + 8, 110), dek, font=df, fill=(255, 255, 255))
     d.line([MX, 131, CR, 131], fill=NAVY, width=3)
-    # KPI band 130-182: label cell + 6 cells, numerals 30px, superscripts
+    # KPI band 130-182: label cell + 6 cells, numerals 30px, no superscripts
+    # (v5.1: specks removed; the Wed qualifier rides in the 24+ numeral itself)
     d.line([MX, 132, CR, 132], fill=RED, width=2)
     d.text((MX + 4, 140), "THURSDAY", font=F(SANS_B, 11), fill=RED)
     d.text((MX + 4, 154), "IN NUMBERS", font=F(SANS_B, 11), fill=RED)
-    kpis = [("24+", "1", "UKRAINE DEAD", "WED FLOOR"), ("44", "2", "YEARS SINCE", "LAST VISIT"),
-            ("850", "3", "INDIA SEAT", "CEILING"), ("\u221211.8%", "14", "BITCOIN", "THU CLOSE"),
-            ("20:14", "7", "CLIPPER", "FLYBY UTC"), ("3,915", "10", "NEPAL", "DECLARED DEAD")]
+    kpis = [("24+ WED", "UKRAINE DEAD", "FLOOR"), ("44", "YEARS SINCE", "LAST VISIT"),
+            ("850", "INDIA SEAT", "CEILING"), ("\u221211.8%", "BITCOIN", "THU CLOSE"),
+            ("20:14", "CLIPPER", "FLYBY UTC"), ("3,915", "NEPAL", "DECLARED DEAD")]
     cell0 = MX + 92
     cw = (CR - cell0) / 6
-    for i, (num, sup, lab1, lab2) in enumerate(kpis):
+    for i, (num, lab1, lab2) in enumerate(kpis):
         cx = cell0 + i * cw
         if i:
             d.line([cx, 138, cx, 176], fill=BORDER, width=1)
         nf, _ = fit(d, num, SANS_B, 30, cw - 16, min_size=20)
         nw = tw(d, num, nf)
-        nx = cx + (cw - nw) / 2 - 4
+        nx = cx + (cw - nw) / 2
         d.text((nx, 136), num, font=nf, fill=RED if i in (0, 3) else INK)
-        d.text((nx + nw + 2, 136), sup, font=F(SANS_B, 9), fill=RED)
         for j, lab in enumerate((lab1, lab2)):
             lf, _ = fit(d, lab, SANS_B, 8.5, cw - 6, min_size=7)
             d.text((cx + (cw - tw(d, lab, lf)) / 2, 164 + j * 9), lab, font=lf, fill=GREY)
