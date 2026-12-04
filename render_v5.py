@@ -27,6 +27,14 @@ cons uses the forfeiture-upheld verb; footer gains the Thu 23:59 UTC
 data cut-off. Panel 9/11 headline swaps and the panel-8 source swap
 measured over budget at current type sizes and were not applied (see
 V5-BUILD.md section v5.3 for the measured widths).
+
+v5.3 micro-fix (text only; no type shrunk): panel 9 headline becomes
+"Jensen Huang concedes" (181.0px, 1 line) with the Thu peg moved into
+the dek ("Thu: chips smuggled to China; records kept.", 2 lines);
+panel 11 dek becomes "Thu ruling upholds 5-year term; nine years
+total." (2 lines) so the 5-year figure sits in panel text with the
+upheld verb kept; panel 8 source becomes "ABC · GEOSCIENCE AUSTRALIA"
+(renderer auto-fit 7px, 110.2px, 24.9px clear of the OFFICIAL chip).
 """
 import json
 import math
@@ -151,10 +159,10 @@ PANELS = [
          head="Mackay quake Thu",
          dek="Thu 12:21 off Lindeman Is., 5 km deep; no injuries.",
          cons="Cracks reported; no tsunami.",
-         src="ABC \u00b7 XINHUA", chip="OFFICIAL", art="mackay"),
+         src="ABC \u00b7 GEOSCIENCE AUSTRALIA", chip="OFFICIAL", art="mackay"),
     dict(n=9, hero=False, region="N. America", place="WASH. DC", pill="\u22120.8%",
-         head="Huang concedes Thu",
-         dek="Chips smuggled to China; records kept.",
+         head="Jensen Huang concedes",
+         dek="Thu: chips smuggled to China; records kept.",
          cons="Confirm Dec 10; CEO back 23 Nov.",
          src="REUTERS \u00b7 WSJ", chip="CONFIRMED", art="huang"),
     dict(n=10, hero=False, region="S. Asia", place="KATHMANDU", pill="3,915",
@@ -164,7 +172,7 @@ PANELS = [
          src="AP \u00b7 REUTERS \u00b7 AFP", chip="OFFICIAL", art="nepal"),
     dict(n=11, hero=False, region="E. Asia", place="SEOUL", pill="5 YEARS",
          head="First lady term upheld",
-         dek="Thu ruling on martial-law anniversary; nine years total.",
+         dek="Thu ruling upholds 5-year term; nine years total.",
          cons="24.4m won forfeiture upheld Thu",
          src="REUTERS \u00b7 KOREA JOONGANG DAILY", chip="RESULT", art="seoul"),
     dict(n=12, hero=False, region="Global", place="CLIMATE", pill="+3.6\u00b0C",
