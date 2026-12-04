@@ -35,6 +35,17 @@ panel 11 dek becomes "Thu ruling upholds 5-year term; nine years
 total." (2 lines) so the 5-year figure sits in panel text with the
 upheld verb kept; panel 8 source becomes "ABC · GEOSCIENCE AUSTRALIA"
 (renderer auto-fit 7px, 110.2px, 24.9px clear of the OFFICIAL chip).
+
+v5.4 (Ora Fri 12:59 "Coba alsonya pakai font Arial dan lu bold" +
+"nomer 3 ada huruf yang menempel terlalu dekat"): ALSO body set in
+Arial-metric bold (Liberation Sans Bold — Arial is not installed;
+fc-match substitutes Liberation Sans, metric-compatible with Arial).
+All 33 lines stay at 10.5px via column rebalance (221/223/215px) and
+a 15px number offset; source tags bold 8px. Hero headlines gain
++1.4px letter-spacing (panel 3 line 1: 275.0 -> 305.8 of 312px);
+small headlines measured with <=1.1px headroom on three panels, so
+tracking there would force wraps — heroes only. Panel 3 dek +0.2px
+and cons +0.4px tracking (both measured inside budget).
 """
 import json
 import math
@@ -110,6 +121,48 @@ def wrap(d, s, f, max_w):
     if cur:
         lines.append(cur)
     return lines
+
+
+def tw_t(d, s, f, tracking):
+    """Text width with letter-spacing (tracking added between chars).
+
+    Tracking 0 returns the whole-string width so wrap decisions stay
+    identical to the untracked renderer (per-char sums lose kerning).
+    """
+    if not s:
+        return 0.0
+    if tracking == 0:
+        return tw(d, s, f)
+    return sum(tw(d, ch, f) for ch in s) + tracking * (len(s) - 1)
+
+
+def wrap_t(d, s, f, max_w, tracking):
+    lines, cur = [], ""
+    for w in s.split():
+        t = (cur + " " + w).strip()
+        if tw_t(d, t, f, tracking) <= max_w or not cur:
+            cur = t
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def text_t(d, xy, s, f, fill, tracking):
+    """Draw text with letter-spacing, same top-left anchoring as d.text.
+
+    Tracking 0 draws the whole string in one call so kerning and glyph
+    placement stay byte-identical to the untracked renderer.
+    """
+    if tracking == 0:
+        d.text(xy, s, font=f, fill=fill)
+        return
+    x, y = xy
+    for ch in s:
+        d.text((x, y), ch, font=f, fill=fill)
+        x += tw(d, ch, f) + tracking
 
 
 def darken(c, f=0.75):
@@ -625,27 +678,39 @@ def draw_panel(d, p, x, y, w, h):
     ty += 10 if hero else 9
     hsize = 27 if hero else 18
     hf = F(SERIF_B, hsize)
-    hlines = wrap(d, p["head"], hf, twd)
+    # v5.4: hero headlines +1.4px letter-spacing (Ora: panel 3 letters
+    # stuck too close). Measured: panel 3 line 1 275.0 -> 305.8 of
+    # 312px; heroes 1-2 also fit. Small headlines keep 0 tracking:
+    # panels 4/7/9 sit within 1.1px of the 182px column, so any
+    # tracking there would force a wrap and overflow the source row.
+    htrack = 1.4 if hero else 0.0
+    hlines = wrap_t(d, p["head"], hf, twd, htrack)
     assert len(hlines) <= 2, f"panel {p['n']} headline {len(hlines)} lines"
+    for ln in hlines:
+        assert tw_t(d, ln, hf, htrack) <= twd, f"panel {p['n']} headline too wide: {ln}"
     hpitch = 27 if hero else 19
     for ln in hlines:
-        d.text((tx, ty), ln, font=hf, fill=INK)
+        text_t(d, (tx, ty), ln, hf, INK, htrack)
         ty += hpitch
     dsize = 13 if hero else 12.5
     df = F(SANS, dsize)
-    dlines = wrap(d, p["dek"], df, twd)
+    # v5.4: panel 3 dek/cons get a slight tracking lift too (dek line 1
+    # fills 297.6 of 312px; +0.2px tracking -> 306.6px, inside budget).
+    dtrack = 0.2 if p["n"] == 3 else 0.0
+    dlines = wrap_t(d, p["dek"], df, twd, dtrack)
     assert len(dlines) <= 2, f"panel {p['n']} dek {len(dlines)} lines: {p['dek']}"
     dpitch = 19 if hero else 17
     for ln in dlines:
-        d.text((tx, ty), ln, font=df, fill=(52, 52, 66))
+        text_t(d, (tx, ty), ln, df, (52, 52, 66), dtrack)
         ty += dpitch
     cf = F(SANS_B, 12 if hero else 11)
-    clines = wrap(d, p["cons"], cf, twd)
+    ctrack = 0.4 if p["n"] == 3 else 0.0
+    clines = wrap_t(d, p["cons"], cf, twd, ctrack)
     max_cons = 2 if (hero or len(hlines) == 1) else 1
     assert len(clines) <= max_cons, f"panel {p['n']} cons {len(clines)} lines: {p['cons']}"
     cpitch = 14 if hero else 13
     for ln in clines:
-        d.text((tx, ty), ln, font=cf, fill=darken(rc, 0.75))
+        text_t(d, (tx, ty), ln, cf, darken(rc, 0.75), ctrack)
         ty += cpitch
     # source + chip row anchored at bottom (6px air above enforced by budget)
     sy = y + h - 15
@@ -660,7 +725,9 @@ def draw_panel(d, p, x, y, w, h):
     LAYOUT["text"][str(p["n"])] = {"hlines": len(hlines), "dlines": len(dlines),
                                    "clines": len(clines), "hpitch": hpitch, "dpitch": dpitch,
                                    "hsize": hsize, "dsize": dsize, "text_end": round(ty, 1),
-                                   "source_y": sy}
+                                   "source_y": sy, "htrack": htrack, "dtrack": dtrack,
+                                   "ctrack": ctrack,
+                                   "hwidths": [round(tw_t(d, ln, hf, htrack), 1) for ln in hlines]}
 
 
 def draw_map(d, img, x, y, w, h):
@@ -788,25 +855,34 @@ def main():
     d.text((ax0 + 8, 792), "ALSO TODAY \u2014 33 MORE STORIES", font=F(SANS_B, 12), fill=(255, 255, 255))
     counts = region_counts()
     hdr = " \u00b7 ".join(f"{r} {counts[r]}" for r in ["Europe", "SE Asia", "Mid. East", "E. Asia", "Latin Am."])
-    hf, _ = fit(d, hdr, SANS, 9.5, 330, min_size=8)
+    hf, _ = fit(d, hdr, SANS_B, 9.5, 330, min_size=8)
     d.text((CR - 8 - tw(d, hdr, hf), 793), hdr, font=hf, fill=(255, 255, 255))
     d.rectangle([ax0, 809, CR, 983], fill=PANEL, outline=BORDER, width=1)
-    colw = (CR - ax0 - 12) / 3
+    # v5.4 (Ora: ALSO in Arial bold): body + source tags in Liberation
+    # Sans Bold (Arial-metric; Arial itself is not installed). Bold is
+    # wider, so columns are rebalanced (221/223/215px, widest lines sit
+    # in columns 1-2) and the number offset tightens 16 -> 15px
+    # (two-digit numbers measure 11.1px). Every line then fits at the
+    # full 10.5px; the 10.0px floor loop stays as a guard only.
+    colws = [221, 223, 215]
+    colx = [ax0 + 4, ax0 + 4 + colws[0] + 4, ax0 + 4 + colws[0] + colws[1] + 8]
     for i, (n, region, txt, src) in enumerate(ALSO):
         col, row = i // 11, i % 11
-        ax = ax0 + 4 + col * (colw + 4)
+        colw = colws[col]
+        ax = colx[col]
         ay = 813 + row * 15.4
-        sf = F(SANS, 8)
+        sf = F(SANS_B, 8)
         sw = tw(d, src, sf)
-        avail = colw - 16 - sw - 8
+        avail = colw - 15 - sw - 8
         size = 10.5
-        while size > 10.0 and tw(d, txt, F(SANS, size)) > avail:
+        while size > 10.0 and tw(d, txt, F(SANS_B, size)) > avail:
             size -= 0.25
-        assert tw(d, txt, F(SANS, size)) <= avail, f"ALSO {n} too wide: {txt}"
+        assert tw(d, txt, F(SANS_B, size)) <= avail, f"ALSO {n} too wide: {txt}"
         d.text((ax, ay), str(n), font=F(SANS_B, 10.5), fill=REGIONS[region])
-        d.text((ax + 16, ay), txt, font=F(SANS, size), fill=INK)
+        d.text((ax + 15, ay), txt, font=F(SANS_B, size), fill=INK)
         d.text((ax + colw - 4 - sw, ay + 1.5), src, font=sf, fill=GREY)
-        LAYOUT["also"][str(n)] = {"size": size, "src": src}
+        LAYOUT["also"][str(n)] = {"size": size, "src": src, "width": round(tw(d, txt, F(SANS_B, size)), 1),
+                                  "avail": round(avail, 1), "src_w": round(sw, 1), "col": col}
     LAYOUT["also_count"] = len(ALSO)
     # DATE CHECK 985-1024: red box + HOW SURE chips + footer sentence
     d.rectangle([MX, 985, CR, 1023], fill=PANEL, outline=RED, width=2)
