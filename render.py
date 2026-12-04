@@ -493,18 +493,17 @@ def art_climate(d, b, region):
 def art_haiti(d, b, region):
     art_bg(d, b, region)
     x0, y0, x1, y1 = b
-    big_num(d, b, "2,500", REGIONS[region], size=28, dx=6, dy=0)
-    d.text((x0 + 8, y0 + 32), "Salvadorans", font=font(SANS_B, 10), fill=INK)
+    big_num(d, b, "2,500", REGIONS[region], size=28, dx=6, dy=-4)
     px = x0 + 102
     d.polygon([(px, y1 - 4), (px + 8, y0 + 24), (px + 26, y0 + 24), (px + 34, y1 - 4)], fill=(160, 165, 175))
     d.rectangle([px + 40, y0 + 24, px + 48, y1 - 4], fill=(140, 145, 155))
-    d.rectangle([x0 + 8, y1 - 16, x0 + 34, y1 - 9], fill=(0, 32, 144))
-    d.rectangle([x0 + 8, y1 - 9, x0 + 34, y1 - 2], fill=(210, 16, 52))
-    d.rectangle([x0 + 7, y1 - 17, x0 + 35, y1 - 1], outline=(255, 255, 255), width=1)
-    d.rectangle([x0 + 42, y1 - 16, x0 + 68, y1 - 12], fill=(0, 71, 171))
-    d.rectangle([x0 + 42, y1 - 12, x0 + 68, y1 - 8], fill=(255, 255, 255))
-    d.rectangle([x0 + 42, y1 - 8, x0 + 68, y1 - 4], fill=(0, 71, 171))
-    d.rectangle([x0 + 41, y1 - 17, x0 + 69, y1 - 3], outline=(255, 255, 255), width=1)
+    d.rectangle([x0 + 8, y1 - 11, x0 + 34, y1 - 6], fill=(0, 32, 144))
+    d.rectangle([x0 + 8, y1 - 6, x0 + 34, y1 - 1], fill=(210, 16, 52))
+    d.rectangle([x0 + 7, y1 - 12, x0 + 35, y1 - 1], outline=(255, 255, 255), width=1)
+    d.rectangle([x0 + 42, y1 - 11, x0 + 68, y1 - 8], fill=(0, 71, 171))
+    d.rectangle([x0 + 42, y1 - 8, x0 + 68, y1 - 4], fill=(255, 255, 255))
+    d.rectangle([x0 + 42, y1 - 4, x0 + 68, y1 - 1], fill=(0, 71, 171))
+    d.rectangle([x0 + 41, y1 - 12, x0 + 69, y1 - 1], outline=(255, 255, 255), width=1)
 
 
 ART = {"ukraine": art_ukraine, "kim": art_kim, "india": art_india, "gaza": art_gaza,
