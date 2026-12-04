@@ -112,7 +112,7 @@ RECHECK = {
     "us_closes": "US Thu: Dow -0.2% \u00b7 S&P +0.1% \u00b7 Nasdaq +0.3%",
     "tottenham": "PL: Tottenham 1-1 Fulham; Bergvall cancels Muniz opener",
     "juventus": "Coppa: Juventus 2-1 Sassuolo; Kolo Muani penalty wins it",
-    "mexico": "INE Thu: opposition holds hall; 359.94m-peso fines pending",
+    "mexico": "INE Thu: opposition vacates hall; 359.94m-peso fines imposed",
     "ukraine_injured": "Kyiv Thu 5 dead, 36 injured (mayor, evening)",
 }
 
@@ -121,22 +121,22 @@ PANELS = [
     dict(n=1, hero=True, region="Europe", place="KYIV", stat="THIRD DAY",
          headline="Kyiv hit for a third straight day",
          dek="Thu strikes kill 5 in Kyiv, 36 hurt (mayor), mall roof hit 08:50; Wed toll at least 24, 90+ hurt. Kyiv declares Fri mourning; Kharkiv mourns Thu.",
-         stats="Wed Kyiv 10 dead \u00b7 Kharkiv 6 \u00b7 Zaporizhzhia 5\n88 drones Wed night, 76 downed",
+         stats="Wed Kyiv 10 dead \u00b7 Kharkiv 6 \u00b7 Zaporizhzhia 5\n88 drones Wed night, 76 shot down or suppressed",
          sources="Sources: Reuters \u00b7 AP \u00b7 AFP", chip="CONFIRMED", art="ukraine"),
     dict(n=2, hero=True, region="E. Asia", place="BEIJING", stat="44 YEARS",
          headline="Kim ends first state visit in 44 years",
-         dek="KCNA Thu reports the visit concluded; train left Tianjin late Wed, heads home.",
+         dek="Train left Beijing Wed for Tianjin; Kim toured Tianjin Thu, departed for home.",
          stats="7th China visit \u00b7 21-gun salute\nfirst since Kim Il Sung 1982",
-         sources="Sources: KCNA via Reuters \u00b7 Yonhap", chip="OFFICIAL", art="kim"),
+         sources="Sources: Reuters \u00b7 Yonhap", chip="REPORTED", art="kim"),
     dict(n=3, hero=True, region="S. Asia", place="NEW DELHI", stat="177\u201365",
          headline="India votes to grow parliament to 850 seats",
          dek="Rajya Sabha passes amendment 177\u201365 Thu; ratification by 14 states still needed.",
-         stats="Lok Sabha 363\u2013166 Tue\n543\u2192850 \u00b7 +50% per state\n33% women's reservation from 2029",
+         stats="Lok Sabha 363\u2013166 Tue\n543\u2192850 \u00b7 +50% per state\n33% women's reservation aimed for 2029",
          sources="Sources: ANI \u00b7 Hindu BusinessLine", chip="RESULT", art="india"),
     dict(n=4, hero=False, region="Mid. East", place="GAZA", stat="67 SITES",
-         headline="Flooded tents: boy, 5, drowned",
-         dek="Samir al-Najjar drowned Wed at al-Qarara; funeral Thu. 67 sites, 4,902 families.",
-         stats=">20,000 tents flooded \u00b7 1.36m in tents",
+         headline="Gaza boy drowns in pond; funeral Thu",
+         dek="Samir al-Najjar drowned Wed in a pond at al-Qarara; funeral Thu.",
+         stats="67 sites \u00b7 4,902 families\n20,000+ tents flooded Wed\nISF Thu: 500 troops to Rafah in 60 days \u2014 Jeffers",
          sources="Sources: BBC \u00b7 Reuters", chip="CONFIRMED", art="gaza"),
     dict(n=5, hero=False, region="Mid. East", place="RIYADH", stat="4 INJURED",
          headline="Houthi missile debris hits Riyadh tower",
@@ -144,8 +144,8 @@ PANELS = [
          stats="4 injured \u2014 2 Saudi, 2 Egyptian",
          sources="Sources: Reuters \u00b7 SPA", chip="CONFIRMED", art="riyadh"),
     dict(n=6, hero=False, region="Mid. East", place="HORMUZ", stat="BRENT SLIPS",
-         headline="Gulf tanker attacks mount; Brent slips",
-         dek="IRGC said Thu a tanker hit a mine (unconfirmed); MT Glasgow hit Wed.",
+         headline="Brent slips as Gulf tanker attacks mount",
+         dek="JMIC Thu names MT Glasgow, hit Wed; IRGC mine claims Tue unconfirmed.",
          stats="Brent Thu " + RECHECK["brent"] + " " + RECHECK["brent_pct"],
          sources="Sources: Reuters \u00b7 UKMTO", chip="REPORTED", art="hormuz"),
     dict(n=7, hero=False, region="Global", place="EARTH FLYBY", stat="20:14 UTC",
@@ -153,14 +153,14 @@ PANELS = [
          dek="Closest approach 20:14 UTC Thu, ~3,200 km W of Africa; all 9 instruments active.",
          stats="49 Europa flybys \u00b7 Jupiter Apr 2030",
          sources="Sources: NASA \u00b7 AP", chip=RECHECK["clipper_chip"], art="clipper"),
-    dict(n=8, hero=False, region="E. Asia", place="TOKYO", stat="BTC $54,216",
-         headline="Bitcoin plunges 7.9% as Asia rallies",
-         dek="BTC $54,216 Thu; $1.8bn liquidations on quantum warnings; Nikkei +1.61%, Kospi +3.17%.",
-         stats="Low $50,855 \u00b7 Nikkei 61,610 \u00b7 Kospi 5,518",
+    dict(n=8, hero=False, region="E. Asia", place="TOKYO", stat="BTC $51,956",
+         headline="Bitcoin plunges 11.8% as Asia rallies",
+         dek="BTC $51,956 Thu (UTC close); $1.8bn liquidations on quantum warnings.",
+         stats="Low $50,855 \u00b7 Nikkei 61,610 \u00b7 Kospi 5,518\nNikkei +1.61% \u00b7 Kospi +3.17%",
          sources="Sources: Reuters", chip="RESULT", art="markets"),
     dict(n=9, hero=False, region="N. America", place="WASH. DC", stat="NVIDIA -0.8%",
          headline="Huang concedes Nvidia chips smuggled to China",
-         dek="Senate Banking hearing Thu; record preservation ordered by Dec 10.",
+         dek="Senate Banking Thu; Scott orders records preserved, Nvidia to confirm by Dec 10.",
          stats="Nvidia -0.8% Thu \u00b7 CEO reinstated 23 Nov",
          sources="Sources: Reuters \u00b7 WSJ", chip="CONFIRMED", art="huang"),
     dict(n=10, hero=False, region="S. Asia", place="KATHMANDU", stat="3,915",
@@ -175,69 +175,69 @@ PANELS = [
          sources="Sources: Reuters \u00b7 Korea JoongAng Daily", chip="RESULT", art="seoul"),
     dict(n=12, hero=False, region="Global", place="CLIMATE", stat="SINCE 1950",
          headline="WMO warns El Ni\u00f1o could push heat higher",
-         dek="WMO Thu: strongest El Ni\u00f1o since 1950, near-100% through Mar; November 2.05\u00b0C preliminary (Wed data).",
-         stats="Pacific +3.6\u00b0C Dec\u2013Feb \u00b7 49m food risk",
+         dek="WMO Thu: strongest El Ni\u00f1o since 1950; Nov 2.05\u00b0C (Copernicus, Wed).",
+         stats="Near-100% to persist through Mar 2027\nPacific +3.6\u00b0C Dec\u2013Feb\n49m acute food insecurity by end-2027",
          sources="Sources: WMO \u00b7 Reuters \u00b7 AP", chip="REPORTED", art="climate"),
     dict(n=13, hero=False, region="Latin Am.", place="HAITI", stat="2,500 TROOPS",
-         headline="Salvadoran troops seize Haiti power plant",
-         dek="Thu seizure of Carrefour plant + Coast Guard HQ; ~2,500 Salvadorans since late Oct.",
-         stats="Bilateral deployment, separate from UN force",
-         sources="Sources: AP \u00b7 AFP", chip="OFFICIAL", art="haiti"),
+         headline="Joint forces retake Haiti power plant",
+         dek="Bukele Thu: Haitian\u2013Salvadoran forces secured Carrefour plant + coast guard HQ from gangs.",
+         stats="~2,500 Salvadoran troops in Haiti by Nov\nBilateral deployment, separate from UN force\nOperation launched Wed by sea",
+         sources="Sources: Reuters \u00b7 AP", chip="CLAIM", art="haiti"),
 ]
 
 ALSO = [
     (14, "Africa", "Gambia campaign ends Thu; 7 candidates, election Sat; 1,146,474 voters"),
     (15, "Europe", "NICE backs Wegovy for fatty liver; 62.9% v 34.3%; rollout mid-2027"),
-    (16, "N. America", "Fort Hood execution postponed to Sat; SCOTUS plea pending"),
+    (16, "N. America", "Fort Hood execution postponed to Sat; SCOTUS plea pending Thu"),
     (17, "Europe", "Game 8 drawn in Geneva; Sindarov leads Gukesh 5\u20133"),
     (18, "Latin Am.", RECHECK["mexico"]),
     (19, "Mid. East", "Six partners break with Bennett Thu (Reuters)"),
-    (20, "Latin Am.", "Mercosur Day 1: critical-minerals pact; no Lula\u2013Milei meeting"),
+    (20, "Latin Am.", "Mercosur: first EU trade council Thu; no Lula\u2013Milei meeting"),
     (21, "E. Asia", "Katayama\u2013Bessent pledge urgent coordination; yen ~160.9"),
     (22, "N. America", "ISM Services 55.8; jobless claims 181K, lowest since 1969"),
-    (23, "Europe", "Services PMIs: UK 53.3 \u00b7 Germany 55.1 \u00b7 France 47.7 \u00b7 Japan 50.9 \u00b7 China 51.4"),
-    (24, "Global", "Gold $3,754 +2.6%, two-week high"),
+    (23, "Europe", "EU Thu: ministers agree 8 steps to cut Russian tourist visas to minimum"),
+    (24, "Mid. East", "Rafah ISF: Morocco, Kosovo, Albania agree to send troops (Thu)"),
     (25, "N. America", RECHECK["us_closes"]),
-    (26, "E. Asia", "Hokkaido snow: >70 flights cancelled Thu; no injuries"),
-    (27, "Europe", "UNESCO inscribes Estonia mumming, Serbia Pirot carpet Thu"),
+    (26, "E. Asia", "Japan Thu vows alert after China patrols; Wed scramble vs H-6 + 2\u00d7Y-9"),
+    (27, "Europe", "UNESCO inscribes Estonia mumming Thu"),
     (28, "SE Asia", "Duterte trial: Ressa completes ICC testimony Thu"),
-    (29, "Latin Am.", "El Salvador: 563 defendants; charges read in mass trial"),
-    (30, "Latin Am.", "Bolivia transport strike day 4 Thu; La Paz pre-agreement"),
-    (31, "Africa", "Drone hits CARE compound Nyala Thu; Uvira fighting continues"),
+    (29, "Latin Am.", "Brazil Thu: EC 142 security amendment enacted; new Public Security ministry"),
+    (30, "Latin Am.", "Argentina: BHP/Lundin approve $8.7bn Vicu\u00f1a copper Stage 1 Thu"),
+    (31, "Africa", "Sudan drone hits CARE Nyala Thu; UNICEF Thu monitors S. Kivu flight to Burundi"),
     (32, "Africa", "Cape Town: forensic teams deploy Thu; 122 bodies, 30 identified"),
-    (33, "Oceania", "Bougainville: Toroama \u2014 PNG vote \u2018not the final answer\u2019"),
-    (34, "Europe", "Spain: PP+Vox agree negotiating team Thu"),
-    (35, "Europe", "Choose Europe: EU adds \u20ac700m to research council (ERC)"),
+    (33, "Oceania", "Bondi survivors recall attack Thu, ahead of 14 Dec anniversary (15 killed)"),
+    (34, "Europe", "Spain: PP+Vox negotiating team announced Thu"),
+    (35, "Europe", "Paris Thu: Denmark signs French nuclear-deterrence declaration"),
     (36, "Europe", "Italy rail strike begins 21:00 Thu"),
     (37, "SE Asia", "New Asia Forum opens in Bali; $30bn target"),
-    (38, "E. Asia", "Hyundai completes Ulsan EV plant; 200,000/yr"),
+    (38, "Europe", "Brussels Thu: Meta prelim. found in breach of DSA on scam ads; Meta rejects"),
     (39, "Global", "Disability Day: 1.3bn people, 1 in 6 (WHO)"),
-    (40, "SE Asia", "1 Dec N. Sumatra floods: 4,715 households, no deaths (BNPB)"),
+    (40, "SE Asia", "Papua Thu: Komnas HAM toll 11, urges restraint; chiefs fly in (AP: 17 Wed)"),
     (41, "Oceania", "M5.3 quake off Mackay Thu; no injuries"),
-    (42, "Oceania", "WBBL: Scorchers beat Heat in Super Over thriller"),
-    (43, "E. Asia", "AFC CL2: Adelaide 1\u20132 BG Pathum \u00b7 Machida 2\u20131 Tampines \u00b7 Shenhua 1\u20130 Svay Rieng"),
-    (44, "Oceania", "Shield Day 1: SA 254/9 \u00b7 NSW 362/8 \u00b7 VIC 237/3"),
+    (42, "SE Asia", "Malaysia Thu: ex-PM Muhyiddin fully acquitted of sedition (clemency)"),
+    (43, "SE Asia", "Thailand Thu: gunman kills pregnant woman, 26, wounds boy, 10; suspect, 20, held"),
+    (44, "SE Asia", "Singapore Thu: UOB-Kay Hian breach ~85,000 (found 30 Nov); MAS alert"),
     (45, "Europe", RECHECK["tottenham"]),
-    (46, "Europe", RECHECK["juventus"]),
+    (46, "S. Asia", "Hasina audio Thu defers 16 Dec return to by 31 Dec (unverified)"),
 ]
 
 DATE_L1 = ("NOT 3 DEC: Asia \u20181,400 flood dead\u2019 = Nov\u2013Dec 2025 recirculating, not 2026 \u00b7 "
-           "UN Lebanon report 1 Dec (3,798 killed) \u00b7 Mauritania boat 28 Nov\u20131 Dec (>100 feared dead; 224 unconfirmed) \u00b7 "
-           "November 2.05\u00b0C preliminary data published Wed")
+           "UN Lebanon report 1 Dec (3,798 killed) \u00b7 Mauritania boat arrived 28 Nov; IOM 2 Dec (>100 feared dead; 224 unconfirmed) \u00b7 "
+           "November 2.05\u00b0C preliminary data published Wed \u00b7 West Bank church fires 30 Nov\u20131 Dec, Pope Wed")
 DATE_L2 = ("Epstein votes 1\u20132 Dec, unsigned Thu \u00b7 Estonia border shut 1 Dec \u00b7 California storm 1\u20132 Dec \u00b7 "
            "Myanmar bus 29 Nov, 24 dead \u00b7 Cerebras deal 1 Dec \u00b7 Korea budget passed Wed \u00b7 "
-           "Pentagon China report 1 Dec \u00b7 Bougainville vote Wed 81\u201325 \u00b7 Spain election 29 Nov")
+           "China space-weapon test reported 1 Dec \u00b7 Bougainville vote Wed 81\u201325 \u00b7 Spain election 29 Nov \u00b7 SCOTUS AR-15 argued Wed")
 
 PINS = [
     (1, 50.45, 30.52, "Europe", -2, -4),
     (2, 39.90, 116.40, "E. Asia", -9, -3),
-    (3, 28.61, 77.21, "S. Asia", -8, 1),
+    (3, 28.61, 77.21, "S. Asia", 0, 0),
     (4, 31.50, 34.45, "Mid. East", -10, -7),
     (5, 24.71, 46.68, "Mid. East", -2, 8),
-    (6, 26.40, 56.30, "Mid. East", 9, -3),
+    (6, 26.40, 56.30, "Mid. East", 0, 0),
     (8, 35.68, 139.69, "E. Asia", 8, -2),
     (9, 38.90, -77.04, "N. America", 0, 0),
-    (10, 27.71, 85.32, "S. Asia", 8, 3),
+    (10, 27.71, 85.32, "S. Asia", 10, 3),
     (11, 37.57, 126.98, "E. Asia", 1, 8),
     (13, 18.54, -72.34, "Latin Am.", 7, -2),
 ]
@@ -341,11 +341,12 @@ def art_ukraine(d, b, region):
         d.ellipse([cx - 3, cy - 16, cx + 3, cy - 8], fill=(245, 170, 40))
     # sub-toll bars right: label above its own bar, clear of the numeral
     bx = x0 + 152
-    for i, (lab, v) in enumerate([("KYIV 10", 10), ("KHARKIV 6", 6), ("ZAPOR. 5", 5)]):
-        ly = y0 + 23 + i * 20
-        f = font(SANS_B, 9)
+    for i, (lab, v, col) in enumerate([("KYIV 10", 10, REGIONS[region]), ("KHARKIV 6", 6, REGIONS[region]),
+                                       ("ZAPOR. 5", 5, REGIONS[region]), ("OTHER 3+", 3, (150, 150, 150))]):
+        ly = y0 + 22 + i * 17
+        f = font(SANS_B, 8)
         d.text((bx, ly), lab, font=f, fill=INK)
-        d.rectangle([bx, ly + 11, bx + v * 7, ly + 18], fill=REGIONS[region])
+        d.rectangle([bx, ly + 10, bx + v * 7, ly + 16], fill=col)
 
 
 def art_kim(d, b, region):
@@ -353,8 +354,9 @@ def art_kim(d, b, region):
     x0, y0, x1, y1 = b
     big_num(d, b, "44", REGIONS[region], size=62, dx=6, dy=0)
     d.text((x0 + 8, y0 + 66), "1982 \u2192 2026", font=font(SANS_B, 12), fill=INK)
-    # track + train
+    # track + train (ground band fills to the art bottom edge)
     ty = y1 - 30
+    d.rectangle([x0, ty + 14, x1, y1], fill=(214, 196, 162))
     d.line([x0 + 4, ty + 14, x1 - 4, ty + 14], fill=(90, 90, 90), width=3)
     for tx in range(x0 + 8, x1 - 8, 14):
         d.line([tx, ty + 12, tx, ty + 17], fill=(120, 120, 120), width=2)
@@ -383,12 +385,12 @@ def art_india(d, b, region):
 def art_gaza(d, b, region):
     art_bg(d, b, region)
     x0, y0, x1, y1 = b
-    big_num(d, b, "20,000", REGIONS[region], size=30, dx=6, dy=0)
-    d.rectangle([x0, y1 - 16, x1, y1], fill=(120, 175, 220))
-    tx, ty = x0 + 62, y1 - 14
-    d.polygon([(tx, ty), (tx + 28, ty - 24), (tx + 56, ty)], fill=(255, 255, 255), outline=(120, 120, 120))
-    d.polygon([(tx + 21, ty), (tx + 28, ty - 13), (tx + 35, ty)], fill=(90, 90, 90))
-    d.text((x0 + 8, y0 + 34), "tents flooded", font=font(SANS_B, 10), fill=INK)
+    big_num(d, b, "4,902", REGIONS[region], size=28, dx=6, dy=0)
+    d.text((x0 + 8, y0 + 30), "families at 67 sites", font=font(SANS_B, 9), fill=INK)
+    d.rectangle([x0, y1 - 12, x1, y1], fill=(120, 175, 220))
+    tx, ty = x0 + 104, y1 - 10
+    d.polygon([(tx, ty), (tx + 24, ty - 18), (tx + 48, ty)], fill=(255, 255, 255), outline=(120, 120, 120))
+    d.polygon([(tx + 18, ty), (tx + 24, ty - 10), (tx + 30, ty)], fill=(90, 90, 90))
 
 
 def art_riyadh(d, b, region):
@@ -402,7 +404,7 @@ def art_riyadh(d, b, region):
     for wy in range(y0 + 32, y1 - 12, 9):
         d.rectangle([tx + 5, wy, tx + 10, wy + 5], fill=(250, 240, 180))
         d.rectangle([tx + 16, wy, tx + 21, wy + 5], fill=(250, 240, 180))
-    d.arc([x0 + 36, y0 + 24, tx + 28, y1 - 8], start=200, end=340, fill=(176, 30, 40), width=3)
+    d.arc([x0 + 46, y0 + 26, tx + 28, y1 - 8], start=200, end=340, fill=(176, 30, 40), width=3)
 
 
 def art_hormuz(d, b, region):
@@ -413,7 +415,6 @@ def art_hormuz(d, b, region):
     d.rectangle([x0, y1 - 14, x1, y1], fill=(110, 165, 210))
     d.polygon([(x1 - 70, y1 - 14), (x1 - 6, y1 - 14), (x1 - 16, y1 - 24), (x1 - 62, y1 - 24)], fill=(60, 60, 70))
     d.rectangle([x1 - 30, y1 - 28, x1 - 22, y1 - 24], fill=(60, 60, 70))
-    d.polygon([(x0 + 102, y0 + 34), (x0 + 118, y0 + 47), (x0 + 102, y0 + 47)], fill=(226, 212, 177), outline=(150, 130, 90))
 
 
 def art_clipper(d, b, region):
@@ -424,7 +425,7 @@ def art_clipper(d, b, region):
     ex, ey = x1 - 26, y1 - 14
     d.ellipse([ex - 14, ey - 14, ex + 14, ey + 14], fill=(70, 140, 200))
     d.ellipse([ex - 7, ey - 15, ex + 15, ey + 13], fill=pale(REGIONS[region], 0.88))
-    sx, sy = x0 + 92, y0 + 24
+    sx, sy = x0 + 100, y0 + 31
     d.rectangle([sx, sy, sx + 16, sy + 10], fill=(200, 200, 210), outline=(90, 90, 90))
     d.rectangle([sx - 26, sy + 2, sx - 2, sy + 8], fill=(60, 90, 160))
     d.rectangle([sx + 18, sy + 2, sx + 42, sy + 8], fill=(60, 90, 160))
@@ -434,11 +435,11 @@ def art_clipper(d, b, region):
 def art_markets(d, b, region):
     art_bg(d, b, region)
     x0, y0, x1, y1 = b
-    big_num(d, b, "-7.9%", (176, 30, 40), size=32, dx=6, dy=0)
-    pts = [(x0 + 86, y0 + 24), (x0 + 104, y0 + 30), (x0 + 120, y0 + 27), (x0 + 138, y0 + 38), (x0 + 154, y0 + 46)]
+    big_num(d, b, "-11.8%", (176, 30, 40), size=32, dx=6, dy=0)
+    pts = [(x0 + 86, y0 + 20), (x0 + 104, y0 + 26), (x0 + 120, y0 + 23), (x0 + 138, y0 + 33), (x0 + 154, y0 + 40)]
     d.line(pts, fill=(176, 30, 40), width=3)
-    d.polygon([(x0 + 154, y0 + 46), (x0 + 146, y0 + 42), (x0 + 152, y0 + 38)], fill=(176, 30, 40))
-    d.text((x0 + 8, y0 + 38), "Bitcoin Thu", font=font(SANS_B, 10), fill=INK)
+    d.polygon([(x0 + 154, y0 + 40), (x0 + 146, y0 + 36), (x0 + 152, y0 + 32)], fill=(176, 30, 40))
+    d.text((x0 + 8, y0 + 33), "Bitcoin Thu", font=font(SANS_B, 10), fill=INK)
 
 
 def art_huang(d, b, region):
@@ -479,14 +480,14 @@ def art_seoul(d, b, region):
 def art_climate(d, b, region):
     art_bg(d, b, region)
     x0, y0, x1, y1 = b
-    big_num(d, b, "+3.6\u00b0C", (193, 16, 46), size=30, dx=6, dy=0)
-    d.text((x0 + 8, y0 + 34), "Pacific Dec\u2013Feb", font=font(SANS_B, 9), fill=INK)
-    tx = x1 - 34
-    d.rectangle([tx, y0 + 24, tx + 10, y1 - 14], outline=(90, 90, 90), width=2)
-    d.rectangle([tx + 2, y0 + 30, tx + 8, y1 - 14], fill=(193, 16, 46))
-    d.ellipse([tx - 3, y1 - 18, tx + 13, y1 - 2], fill=(193, 16, 46))
-    d.text((x0 + 84, y0 + 28), "2.05\u00b0C Nov", font=font(SANS_B, 10), fill=(31, 78, 121))
-    d.text((x0 + 84, y0 + 40), "(Wed data)", font=font(SANS, 9), fill=INK)
+    big_num(d, b, "+3.6\u00b0C", (193, 16, 46), size=26, dx=6, dy=0)
+    d.text((x0 + 8, y0 + 27), "Pacific Dec\u2013Feb", font=font(SANS_B, 8), fill=INK)
+    tx = x1 - 20
+    d.rectangle([tx, y0 + 22, tx + 10, y1 - 12], outline=(90, 90, 90), width=2)
+    d.rectangle([tx + 2, y0 + 25, tx + 8, y1 - 12], fill=(193, 16, 46))
+    d.ellipse([tx - 3, y1 - 16, tx + 13, y1 - 1], fill=(193, 16, 46))
+    d.text((x0 + 84, y0 + 18), "2.05\u00b0C Nov", font=font(SANS_B, 10), fill=(31, 78, 121))
+    d.text((x0 + 84, y0 + 29), "(Copernicus, Wed)", font=font(SANS, 7.5), fill=INK)
 
 
 def art_haiti(d, b, region):
@@ -499,9 +500,11 @@ def art_haiti(d, b, region):
     d.rectangle([px + 40, y0 + 24, px + 48, y1 - 4], fill=(140, 145, 155))
     d.rectangle([x0 + 8, y1 - 16, x0 + 34, y1 - 9], fill=(0, 32, 144))
     d.rectangle([x0 + 8, y1 - 9, x0 + 34, y1 - 2], fill=(210, 16, 52))
-    d.rectangle([x0 + 40, y1 - 16, x0 + 66, y1 - 12], fill=(0, 71, 171))
-    d.rectangle([x0 + 40, y1 - 12, x0 + 66, y1 - 8], fill=(255, 255, 255))
-    d.rectangle([x0 + 40, y1 - 8, x0 + 66, y1 - 4], fill=(0, 71, 171))
+    d.rectangle([x0 + 7, y1 - 17, x0 + 35, y1 - 1], outline=(255, 255, 255), width=1)
+    d.rectangle([x0 + 42, y1 - 16, x0 + 68, y1 - 12], fill=(0, 71, 171))
+    d.rectangle([x0 + 42, y1 - 12, x0 + 68, y1 - 8], fill=(255, 255, 255))
+    d.rectangle([x0 + 42, y1 - 8, x0 + 68, y1 - 4], fill=(0, 71, 171))
+    d.rectangle([x0 + 41, y1 - 17, x0 + 69, y1 - 3], outline=(255, 255, 255), width=1)
 
 
 ART = {"ukraine": art_ukraine, "kim": art_kim, "india": art_india, "gaza": art_gaza,
@@ -534,37 +537,47 @@ def draw_panel(d, p, x, y, w, h):
     d.text((x + pad + 19, hy + 2), lab, font=lf, fill=darken(rc, 0.8))
     d.rounded_rectangle([x + w - pad - sw - 8, hy, x + w - pad, hy + 15], radius=3, fill=rc)
     d.text((x + w - pad - sw - 4, hy + 2), p["stat"], font=sf, fill=(255, 255, 255))
-    # art
-    art_h = 92 if p["hero"] else 50
+    # art (panels carrying extra stats lines trade a little art height for text room)
+    n_stats = len(p["stats"].split("\n"))
+    if p["hero"]:
+        art_h = 92
+    elif n_stats >= 3:
+        art_h = 40
+    elif n_stats == 2:
+        art_h = 44
+    else:
+        art_h = 50
     ab = (x + 1, y + 24, x + w - 1, y + 24 + art_h)
     ART[p["art"]](d, ab, region)
     LAYOUT["art"][str(p["n"])] = list(ab)
-    # confidence chip on flat art zone (top-right)
+    # confidence chip on flat art zone (top-right); panel 5 lifted clear of the roof apex
     cf = font(SANS_B, 9)
     cw = text_w(d, p["chip"], cf) + 10
-    cx1, cy0 = ab[2] - 5, ab[1] + 5
+    cx1, cy0 = ab[2] - 5, ab[1] + (2 if p["n"] == 5 else 5)
     crop = IMG_REF["img"].crop((int(cx1 - cw), int(cy0), int(cx1), int(cy0 + 15))).convert("L")
     LAYOUT["chip_art_std"][str(p["n"])] = round(ImageStat.Stat(crop).stddev[0], 2)
     d.rounded_rectangle([cx1 - cw, cy0, cx1, cy0 + 15], radius=3, fill=CHIPS[p["chip"]])
     d.text((cx1 - cw + 5, cy0 + 2), p["chip"], font=cf, fill=(255, 255, 255))
     LAYOUT["chips"][str(p["n"])] = [cx1 - cw, cy0, cx1, cy0 + 15]
-    # text zone
+    # text zone (multi-stats-line smalls use tighter leading so nothing reaches the source line)
     ty = ab[3] + 5
     tw = w - pad * 2
-    hf, hs, hlines = wrap_fit(d, p["headline"], SANS_B, 20 if p["hero"] else 13, tw, 2, min_size=10)
+    tight = (not p["hero"]) and n_stats >= 2
+    hf, hs, hlines = wrap_fit(d, p["headline"], SANS_B, 20 if p["hero"] else (12 if tight else 13), tw, 2, min_size=10)
     for ln in hlines:
         d.text((x + pad, ty), ln, font=hf, fill=INK)
-        ty += hs + 2
+        ty += hs + (1 if tight else 2)
     ty += 1
-    df, ds, dlines = wrap_fit(d, p["dek"], SANS, 10.5 if p["hero"] else 9.5, tw, 3 if p["hero"] else 2, min_size=8)
+    df, ds, dlines = wrap_fit(d, p["dek"], SANS, 10.5 if p["hero"] else (8.5 if tight else 9.5), tw, 3 if p["hero"] else 2, min_size=8)
     for ln in dlines:
         d.text((x + pad, ty), ln, font=df, fill=(52, 52, 66))
-        ty += ds + 1.5
+        ty += ds + (1 if tight else 1.5)
     ty += 1
     for ln in p["stats"].split("\n"):
-        lf2, _ = fit_font(d, ln, SANS_B, 10 if p["hero"] else 9, tw)
+        lf2, _ = fit_font(d, ln, SANS_B, 10 if p["hero"] else 9, tw, min_size=7)
         d.text((x + pad, ty), ln, font=lf2, fill=darken(rc, 0.75))
-        ty += 11.5
+        ty += 9.5 if tight else 11.5
+    LAYOUT.setdefault("text_end", {})[str(p["n"])] = round(ty, 1)
     # source line anchored at bottom
     sof, _ = fit_font(d, p["sources"], SANS, 9, tw)
     d.text((x + pad, y + h - 15), p["sources"], font=sof, fill=(110, 100, 84))
@@ -613,39 +626,48 @@ def draw_map(d, x, y, w, h):
     d.text((x + 6, ly + 5 * 13 + 1), "Pin = story number \u00b7 Global: no pin", font=font(SANS, 8), fill=(110, 100, 84))
 
 
+def tracked_w(d, s, f, tracking):
+    return sum(text_w(d, ch, f) + tracking for ch in s) - tracking
+
+
+def tracked_text(d, xy, s, f, fill, tracking):
+    x, y = xy
+    for ch in s:
+        d.text((x, y), ch, font=f, fill=fill, anchor="ls")
+        x += text_w(d, ch, f) + tracking
+
+
 def main():
     img = Image.new("RGB", (W, H), PAPER)
     IMG_REF["img"] = img
     d = ImageDraw.Draw(img)
-    # kicker
+    # masthead (Ora: our own identity, title centered): navy kicker bar, centered serif title + date line
     d.rectangle([0, 0, W, 26], fill=NAVY)
     d.text((MARGIN, 7), "46 STORIES \u00b7 9 REGIONS \u00b7 13 SCENES", font=font(SANS_B, 11), fill=(255, 255, 255))
     rt = "THURSDAY 3 DECEMBER 2026"
     d.text((CONTENT_R - text_w(d, rt, font(SANS_B, 11)), 7), rt, font=font(SANS_B, 11), fill=(255, 255, 255))
-    # title
-    title = "The World on Thursday, 3 December 2026"
-    tf, _ = fit_font(d, title, SERIF_B, 60, CONTENT_R - MARGIN)
-    d.text((MARGIN, 30), title, font=tf, fill=INK)
+    d.text((W // 2, 72), "THE WORLD IN ONE DAY", font=font(SERIF_B, 58), fill=INK, anchor="ms")
+    d.text((W // 2, 100), "Thursday, 3 December 2026", font=font(SERIF_B, 22), fill=RED_BAND, anchor="ms")
     # dek band
-    d.rectangle([MARGIN, 96, CONTENT_R, 124], fill=RED_BAND)
-    dek = "Kyiv hit for a third straight day \u00b7 Kim ends 44-year-first state visit \u00b7 India votes 177\u201365 to grow parliament \u00b7 Bitcoin plunges 7.9%"
+    d.rectangle([MARGIN, 104, CONTENT_R, 128], fill=RED_BAND)
+    dek = "Kyiv hit for a third straight day \u00b7 Kim ends 44-year-first state visit \u00b7 India votes 177\u201365 to grow parliament \u00b7 Bitcoin plunges 11.8%"
     df, _ = fit_font(d, dek, SANS_B, 15, CONTENT_R - MARGIN - 16)
-    d.text((MARGIN + 8, 102), dek, font=df, fill=(255, 255, 255))
+    d.text((MARGIN + 8, 109), dek, font=df, fill=(255, 255, 255))
     # KPI band
     kpis = [("24+", "UKRAINE DEAD WED"), ("44", "YEARS"), ("850", "SEATS"),
-            ("-7.9%", "BITCOIN"), ("20:14 UTC", "CLIPPER"), ("3,915", "NEPAL DECLARED DEAD")]
+            ("-11.8%", "BITCOIN"), ("20:14 UTC", "CLIPPER"), ("3,915", "NEPAL DECLARED DEAD")]
     kw = (CONTENT_R - MARGIN) / 6
     for i, (num, lab) in enumerate(kpis):
         kx = MARGIN + i * kw
         if i:
-            d.line([kx, 128, kx, 164], fill=(205, 195, 175), width=1)
+            d.line([kx, 134, kx, 166], fill=(205, 195, 175), width=1)
         nf, _ = fit_font(d, num, SANS_B, 26, kw - 8)
-        d.text((kx + (kw - text_w(d, num, nf)) / 2, 127), num, font=nf, fill=RED_BAND if i in (0, 3) else INK)
+        d.text((kx + (kw - text_w(d, num, nf)) / 2, 133), num, font=nf, fill=RED_BAND if i in (0, 3) else INK)
         lf, _ = fit_font(d, lab, SANS_B, 9, kw - 6)
-        d.text((kx + (kw - text_w(d, lab, lf)) / 2, 155), lab, font=lf, fill=(110, 100, 84))
+        d.text((kx + (kw - text_w(d, lab, lf)) / 2, 159), lab, font=lf, fill=(110, 100, 84))
     # UTC band
     d.rectangle([MARGIN, 168, CONTENT_R, 190], fill=BEIGE)
-    utc = "07:53 Kyiv alert \u00b7 11:00 KST Seoul ruling \u00b7 14:00 GMT yen talks \u00b7 20:14 UTC Clipper flyby \u00b7 21:00 Italy rail strike"
+    utc = "UTC \u2014 02:00 Seoul ruling \u00b7 05:53 Kyiv alert \u00b7 14:00 yen talks \u00b7 20:00 Italy rail strike \u00b7 20:14 Clipper flyby"
     uf, _ = fit_font(d, utc, SANS_B, 12, CONTENT_R - MARGIN - 16)
     d.text((MARGIN + 8, 173), utc, font=uf, fill=INK)
     # heroes + map
@@ -662,18 +684,21 @@ def main():
     d.rectangle([MARGIN, 750, CONTENT_R, 772], fill=NAVY)
     d.text((MARGIN + 8, 755), "ALSO TODAY \u2014 33 MORE STORIES", font=font(SANS_B, 12), fill=(255, 255, 255))
     counts = region_counts()
-    hdr = " \u00b7 ".join(f"{r} {counts[r]}" for r in ["Europe", "E. Asia", "Latin Am.", "Africa", "Oceania"])
+    hdr = " \u00b7 ".join(f"{r} {counts[r]}" for r in ["Europe", "SE Asia", "Mid. East", "E. Asia", "Latin Am."])
     hf, _ = fit_font(d, hdr, SANS, 10, 430)
     d.text((CONTENT_R - 8 - text_w(d, hdr, hf), 756), hdr, font=hf, fill=(255, 255, 255))
-    # ALSO rows (column-major: 14-24, 25-35, 36-46)
+    # ALSO rows (column-major: 14-24, 25-35, 36-46); one uniform type size for every line
     colw = (CONTENT_R - MARGIN - 16) / 3
+    asize = 10.5
+    while asize > 7.5 and any(text_w(d, t, font(SANS, asize)) > colw - 22 for _, _, t in ALSO):
+        asize -= 0.25
+    LAYOUT["also_font_size"] = asize
     for i, (n, region, txt) in enumerate(ALSO):
         col, row = i // 11, i % 11
         ax = MARGIN + col * (colw + 8)
         ay = 776 + row * 15.5
         d.text((ax, ay), str(n), font=font(SANS_B, 10), fill=REGIONS[region])
-        tf2, _ = fit_font(d, txt, SANS, 10.5, colw - 22, min_size=8)
-        d.text((ax + 20, ay), txt, font=tf2, fill=INK)
+        d.text((ax + 20, ay), txt, font=font(SANS, asize), fill=INK)
     # DATE CHECK
     d.rectangle([MARGIN, 942, CONTENT_R, 1010], fill=(255, 253, 248), outline=(205, 195, 175), width=1)
     d.rounded_rectangle([MARGIN + 7, 947, MARGIN + 97, 962], radius=3, fill=(193, 16, 46))
