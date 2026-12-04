@@ -46,6 +46,17 @@ a 15px number offset; source tags bold 8px. Hero headlines gain
 small headlines measured with <=1.1px headroom on three panels, so
 tracking there would force wraps — heroes only. Panel 3 dek +0.2px
 and cons +0.4px tracking (both measured inside budget).
+
+v5.5 (Ora Fri 13:04 "nomer 3 parliament P nya menempel di Rajya"):
+hero headline line-2 descenders crowded the dek's first line.
+Measured glyph gaps (descender bottom -> dek cap top): hero 1 -2px
+("straight day" g/y), hero 2 +4px (no descender), hero 3 -2px
+("parliament" p over "Rajya"). Heroes 1 and 3 gain a +5px
+descender gap before the dek (gap becomes +3px), absorbed by
+tightening their dek pitch 19 -> 16.5px so cons/source positions
+and the text_end budget are unchanged; hero 2 already clears the
+3px minimum and is untouched. A renderer assert now enforces
+>=3px descender clearance on every hero.
 """
 import json
 import math
@@ -689,7 +700,9 @@ def draw_panel(d, p, x, y, w, h):
     for ln in hlines:
         assert tw_t(d, ln, hf, htrack) <= twd, f"panel {p['n']} headline too wide: {ln}"
     hpitch = 27 if hero else 19
+    hline2_y = ty
     for ln in hlines:
+        hline2_y = ty
         text_t(d, (tx, ty), ln, hf, INK, htrack)
         ty += hpitch
     dsize = 13 if hero else 12.5
@@ -699,7 +712,22 @@ def draw_panel(d, p, x, y, w, h):
     dtrack = 0.2 if p["n"] == 3 else 0.0
     dlines = wrap_t(d, p["dek"], df, twd, dtrack)
     assert len(dlines) <= 2, f"panel {p['n']} dek {len(dlines)} lines: {p['dek']}"
-    dpitch = 19 if hero else 17
+    # v5.5: descender clearance between headline line 2 and dek line 1.
+    # Measured v5.4 gaps (glyph bbox): hero 1 -2px, hero 2 +4px,
+    # hero 3 -2px ("parliament" p crowding "Rajya"). Heroes below the
+    # 3px minimum gain +5px before the dek, absorbed by dek pitch
+    # 19 -> 16.5px (2 lines x 2.5px) so cons/source stay put.
+    hgap = 5 if (hero and p["n"] in (1, 3)) else 0
+    ty += hgap
+    dpitch = 16.5 if (hero and p["n"] in (1, 3)) else (19 if hero else 17)
+    if hero:
+        hb_bottom = hline2_y + d.textbbox((0, 0), hlines[-1], font=hf)[3]
+        db_top = ty + d.textbbox((0, 0), dlines[0], font=df)[1]
+        head_dek_gap = db_top - hb_bottom
+        assert head_dek_gap >= 3, \
+            f"panel {p['n']} headline descender gap {head_dek_gap}px < 3px"
+    else:
+        head_dek_gap = None
     for ln in dlines:
         text_t(d, (tx, ty), ln, df, (52, 52, 66), dtrack)
         ty += dpitch
@@ -726,7 +754,8 @@ def draw_panel(d, p, x, y, w, h):
                                    "clines": len(clines), "hpitch": hpitch, "dpitch": dpitch,
                                    "hsize": hsize, "dsize": dsize, "text_end": round(ty, 1),
                                    "source_y": sy, "htrack": htrack, "dtrack": dtrack,
-                                   "ctrack": ctrack,
+                                   "ctrack": ctrack, "hgap": hgap,
+                                   "head_dek_gap": head_dek_gap,
                                    "hwidths": [round(tw_t(d, ln, hf, htrack), 1) for ln in hlines]}
 
 
