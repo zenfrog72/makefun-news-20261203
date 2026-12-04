@@ -10,6 +10,14 @@ Deterministic output.
 v5.1 micro-fix: hero-1 Thu/Wed split number bar (5 DEAD THU / 24+ DEAD WED)
 with enlarged flame/scorch, KPI superscripts removed and 24+ numeral
 carrying WED, Nepal headline reframed as a declaration.
+
+v5.2 BTC correction: Thursday close uses the completed-close consensus
+(CoinMarketCap/Kraken/CoinGlass $52,761, -10.4%), not the Finnhub/Binance
+candle outlier ($51,956, -11.8%). The summary band also carries the
+intraday low ($50,785, -13.7% vs the Wed close) so the close and the
+intraday extreme are never conflated. Full market audit:
+V5.2-MARKET-AUDIT.md (Brent caption labelled settle, Dow/Nasdaq labelled
+close, yen labelled a Thu snapshot, Vicuna approver wording fixed).
 """
 import json
 import math
@@ -153,7 +161,7 @@ PANELS = [
     dict(n=12, hero=False, region="Global", place="CLIMATE", pill="+3.6\u00b0C",
          head="WMO: heat risk rises",
          dek="El Ni\u00f1o strongest since 1950; Nov 2.05\u00b0C Wed.",
-         cons="49m at food risk by 2027.",
+         cons="49m more face hunger by 2027.",
          src="WMO \u00b7 REUTERS \u00b7 AP", chip="REPORTED", art="climate"),
     dict(n=13, hero=False, region="Latin Am.", place="HAITI", pill="2,500",
          head="Haiti plant retaken",
@@ -166,22 +174,22 @@ PANELS = [
 ALSO = [
     (14, "E. Asia", "Nikkei +1.61%, Kospi +3.17% Thu", "Reuters"),
     (15, "Africa", "Gambia: 7 candidates; vote Sat", "IEC"),
-    (16, "Europe", "Wegovy liver trial 62.9% v 34.3%", "Reuters"),
+    (16, "Europe", "NICE backs Wegovy 62.9% v 34.3%", "Reuters"),
     (17, "N. America", "Fort Hood execution off to Sat", "AP"),
     (18, "Europe", "Game 8 drawn; Sindarov 5\u20133", "FIDE"),
     (19, "Latin Am.", "INE fines 359.94m pesos Thu", "Reuters"),
     (20, "Mid. East", "Six partners break with Bennett", "Reuters"),
     (21, "Latin Am.", "EU council meets; no bilateral", "Reuters"),
-    (22, "E. Asia", "Yen talks urgent; yen ~160.9", "Reuters"),
+    (22, "E. Asia", "Yen talks urgent; yen ~160.9 Thu", "Reuters"),
     (23, "N. America", "ISM Services 55.8; claims 181K", "Reuters"),
     (24, "Europe", "EU: 8 steps to cut Russian visas", "Reuters"),
     (25, "Mid. East", "Morocco, Kosovo, Albania to Rafah", "Reuters"),
-    (26, "N. America", "Dow \u22120.2%; Nasdaq +0.3%", "Reuters"),
+    (26, "N. America", "Dow \u22120.2%; Nasdaq +0.3% close", "Reuters"),
     (27, "E. Asia", "Japan jets Wed; alert Thu", "Reuters"),
     (28, "Europe", "Estonia mumming joins UNESCO", "UNESCO"),
     (29, "SE Asia", "Duterte trial: Ressa testifies", "AP"),
     (30, "Latin Am.", "Brazil enacts EC 142 security law", "Reuters"),
-    (31, "Latin Am.", "Argentina approves $8.7bn Vicu\u00f1a", "Reuters"),
+    (31, "Latin Am.", "Argentina $8.7bn Vicu\u00f1a approved", "Reuters"),
     (32, "Africa", "CARE Nyala drone hit Thu", "Reuters"),
     (33, "Africa", "Cape Town 122 bodies, 30 ID'd", "AP"),
     (34, "Oceania", "Bondi: survivors recall 15 killed", "Reuters"),
@@ -402,7 +410,7 @@ def a_hormuz(d, b, rc):
         d.ellipse([cx - 5, cy - 5, cx + 5, cy + 5], fill=(45, 48, 58))
         for ang in range(0, 360, 60):
             d.line([cx, cy, cx + 8 * math.cos(math.radians(ang)), cy + 8 * math.sin(math.radians(ang))], fill=(45, 48, 58), width=2)
-    d.text((x0 + 30, y0 + 5), "\u22122.5% Thu", font=F(SANS_B, 10), fill=INK)
+    d.text((x0 + 30, y0 + 5), "\u22122.5% settle", font=F(SANS_B, 10), fill=INK)
 
 
 def a_clipper(d, b, rc):
@@ -718,7 +726,7 @@ def main():
     # summary band 104-130 (Ora blue)
     d.rectangle([MX, 104, CR, 130], fill=BLUE)
     dek = ("Kyiv hit for a third straight day \u00b7 Kim ends 44-year-first state visit \u00b7 "
-           "India votes 177\u201365 to grow parliament \u00b7 Bitcoin $51,956, \u221211.8%")
+           "India votes 177\u201365 to grow parliament \u00b7 Bitcoin \u221210.4% close $52,761; low $50,785 (\u221213.7%)")
     df, _ = fit(d, dek, SANS_B, 13, CR - MX - 16, min_size=10)
     d.text((MX + 8, 110), dek, font=df, fill=(255, 255, 255))
     d.line([MX, 131, CR, 131], fill=NAVY, width=3)
@@ -728,7 +736,7 @@ def main():
     d.text((MX + 4, 140), "THURSDAY", font=F(SANS_B, 11), fill=RED)
     d.text((MX + 4, 154), "IN NUMBERS", font=F(SANS_B, 11), fill=RED)
     kpis = [("24+ WED", "UKRAINE DEAD", "FLOOR"), ("44", "YEARS SINCE", "LAST VISIT"),
-            ("850", "INDIA SEAT", "CEILING"), ("\u221211.8%", "BITCOIN", "THU CLOSE"),
+            ("850", "INDIA SEAT", "CEILING"), ("\u221210.4%", "BITCOIN", "THU CLOSE"),
             ("20:14", "CLIPPER", "FLYBY UTC"), ("3,915", "NEPAL", "DECLARED DEAD")]
     cell0 = MX + 92
     cw = (CR - cell0) / 6
